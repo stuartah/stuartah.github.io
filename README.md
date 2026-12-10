@@ -18,7 +18,7 @@ Generated HTML is committed so it can also be served directly. `dist/` contains 
 
 ## Research Notes
 
-`/research-notes/` lists expositions, proof simplifications and modest extensions of existing work. The three initial notes are version 1.0. Their PDFs and matching source archives are in `assets/research-notes/`. Browse the exact unpacked TeX, checking scripts, figures and finite-check records under `research-note-sources/direct-maxcut/`, `research-note-sources/ugc/` and `research-note-sources/eth/`. Each website GitHub link opens the corresponding source folder. Build instructions, attribution and upstream notices accompany each note.
+`/research-notes/` lists expositions, proof simplifications and modest extensions of existing work. The three initial notes are version 1.0. Their PDFs and matching source archives are served from `assets/research-notes/`. The [dedicated research-notes repository](https://github.com/stuartah/research-notes) maintains the PDFs, LaTeX sources, checking scripts and per-note landing pages. Each website GitHub link opens the corresponding note page there. The old folders under `research-note-sources/` contain forwarding links. Build instructions, attribution and upstream notices accompany each note.
 
 Edit `data/research-notes.json` for titles, versions, summaries, plain-language additions, source attribution and related reading. The page displays PDF and GitHub links. Only MaxCut has a figure. Its vector artwork is 400 pixels wide on the right, with a 20-pixel gap and a 20-pixel top margin. On narrow screens it stacks below the prose. The original figure checksum is recorded in `docs/research-note-figure-provenance.json`.
 

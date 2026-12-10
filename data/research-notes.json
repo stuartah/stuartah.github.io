@@ -17,7 +17,7 @@
     },
     "pdf_url": "../assets/research-notes/Direct_MaxCut_Research_Note_v1.pdf",
     "source_zip_url": "../assets/research-notes/Direct_MaxCut_Research_Note_v1_Source.zip",
-    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/direct-maxcut",
+    "github_url": "https://github.com/stuartah/research-notes/tree/main/direct-maxcut",
     "related_reading": [
       {"title": "Latent Seminar’s short overview", "url": "https://lowrank.github.io/latent-seminar/OpenAI-Math/102-unique-games-approximation"},
       {"title": "Current community revision", "url": "https://mathcommunity.github.io/oai-math-revised/papers/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/"}
@@ -37,7 +37,7 @@
     "figure": null,
     "pdf_url": "../assets/research-notes/UGC_Research_Note_v1.pdf",
     "source_zip_url": "../assets/research-notes/UGC_Research_Note_v1_Source.zip",
-    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/ugc",
+    "github_url": "https://github.com/stuartah/research-notes/tree/main/ugc",
     "related_reading": [
       {"title": "Elboim’s earlier short proof", "url": "https://doi.org/10.5281/zenodo.23265572"},
       {"title": "Moshkovitz’s conceptual exposition", "url": "https://eccc.weizmann.ac.il/report/2026/353/"},
@@ -69,7 +69,7 @@
     "figure": null,
     "pdf_url": "../assets/research-notes/ETH_Research_Note_v1.pdf",
     "source_zip_url": "../assets/research-notes/ETH_Research_Note_v1_Source.zip",
-    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/eth",
+    "github_url": "https://github.com/stuartah/research-notes/tree/main/eth",
     "related_reading": [
       {"title": "Anthropic’s separate proof", "url": "https://github.com/anthropics/formal-math/tree/main/eth"},
       {"title": "O’Donnell’s AI-generated exposition", "url": "https://hexagonmath.org/2610.00572v1"},

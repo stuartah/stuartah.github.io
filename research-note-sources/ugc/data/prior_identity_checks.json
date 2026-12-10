@@ -1,7 +1,0 @@
-{
-  "coupon_chain_exact_moments": "PASS: 168 rank/time examples",
-  "explicit_field_inequalities": "PASS: R=4,...,2000 (proof covers all R)",
-  "table_divergence_exact": "PASS: n=2,4,8; one and two blocks",
-  "shortcode_psd_spectrum": "PASS: all 16 frequencies on 2x2 matrices",
-  "equivariant_fourier_identity": "PASS: all 256 maps, 3 nonzero characters, 3 rational laws"
-}
