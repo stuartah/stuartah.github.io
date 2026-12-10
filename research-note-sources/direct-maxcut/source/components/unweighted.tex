@@ -1,0 +1,103 @@
+\section{Removing weights with one field coordinate}\label{app:unweighted}
+
+The reduction produces a graph with nonnegative rational weights.
+Write $\MC(H)$ for its maximum cut weight, on the original
+weight scale. Loops contribute zero and are deleted without renormalizing.
+The following elementary conversion is adapted from
+\cite[Appendix~B]{openai}. Restricting its residue sets to intervals
+allows clusters indexed by one field element, rather than six field
+coordinates.
+
+\begin{lemma}[Removing weights]\label{unweight:lemma}
+For every fixed $\tau>0$, a deterministic polynomial-time algorithm sends
+an $N$-vertex rational weighted graph $H$ of total weight at most one to
+a simple unweighted graph $J$ and an integer $Q>0$ such that
+\[
+ \left|\frac{\MC(J)}{Q}-\MC(H)\right|<\tau.
+\]
+For fixed $\tau$, the output has
+$O\bigl(N^5(1+\log N)^2\bigr)$ vertices. More precisely, if $E$ is the
+number of positive weighted vertex pairs, it has
+$O\bigl(N(E+1)^2\log^2(E+2)\bigr)$ vertices.
+\end{lemma}
+\begin{proof}
+It suffices to use a smaller fixed positive rational error, so assume
+$\tau$ is rational. Delete loops and combine parallel edges. Let $E$ be
+the number of positive weighted vertex pairs; if $E=0$, output an empty
+graph and $Q=1$. Otherwise set
+\[
+ A=\left\lceil\max\{2,2E/\tau\}\right\rceil,
+ \qquad L=1+\lceil\log_2 A\rceil,
+ \qquad M=8AL.
+\]
+By Bertrand's postulate, choose a prime $M^2<p<2M^2$. Trial division finds
+one in polynomial time for fixed $\tau$.
+Replace each vertex by a cluster indexed by $\mathbb F_p$.
+For each $u<v$, put
+$I_{uv}=\{0,\ldots,\lfloor pw_{uv}\rfloor-1\}\subseteq\mathbb F_p$
+and join $x$ in cluster $u$ to $y$ in cluster $v$ precisely when
+$xy\in I_{uv}$. Empty intervals give no edges. The output is simple,
+with no edges inside a cluster. Set $Q=p^2$.
+
+We first bound the error on every rectangle: a pair of vertex subsets,
+one in each cluster.
+For an interval $I$ and $S,T\subseteq\mathbb F_p$, Fourier inversion gives
+\[
+ \#\{(x,y)\in S\times T:xy\in I\}
+ =\frac{|I|}{p}|S||T|
+   +\sum_{h=1}^{p-1}\beta_h
+      \sum_{x\in S,y\in T}e^{2\pi ihxy/p},
+ \qquad
+ \beta_h=\frac1p\sum_{a\in I}e^{-2\pi iha/p}.
+\]
+The matrix $(e^{2\pi ihxy/p})_{x,y\in\mathbb F_p}$ times its adjoint
+is $p$ times the identity, so its operator norm is $\sqrt p$.
+The geometric-series formula and
+$\sin(\pi z)\ge2z$ for $0\le z\le1/2$ give
+\[
+ |\beta_h|\le\frac1{p\sin(\pi h/p)}
+ \le\frac1{2\min\{h,p-h\}},
+ \qquad
+ \sum_{h=1}^{p-1}|\beta_h|\le H_{(p-1)/2},
+\]
+where $H_m=\sum_{j=1}^m1/j$.
+Since $\sqrt{|S||T|}\le p$, Cauchy--Schwarz bounds the nonconstant
+term by $p^{3/2}H_{(p-1)/2}$.
+Rounding $pw_{uv}$ adds at most $p$ to the error. Thus, writing
+$H_*=H_{(p-1)/2}$, every rectangle satisfies
+\[
+ \left|\frac{e_{uv}(S,T)}{p^2}
+       -w_{uv}\frac{|S||T|}{p^2}\right|
+ \le\frac{H_*}{\sqrt p}+\frac1p
+ \le\frac{H_*+1}{\sqrt p}.
+\]
+
+For an arbitrary cut of $J$, let $a_u$ be the fraction of cluster $u$
+on its positive side. Two rectangles describe its crossing edges between
+clusters $u,v$. Its scaled size therefore differs by at most
+\[
+ \Delta=\frac{2E(H_*+1)}{\sqrt p}
+\]
+from $\sum_{u<v}w_{uv}\bigl(a_u(1-a_v)+(1-a_u)a_v\bigr)$.
+This expression is the expected weight of an independent random cut of
+$H$, hence is at most $\MC(H)$.
+Conversely, putting each whole cluster on the side prescribed by an
+optimal cut of $H$ gives a cut of scaled size at least
+$\MC(H)-\Delta$.
+
+Finally $H_*+1\le2+\log p$. Because $L\ge2$ and
+$\log L\le L-1$, the choice of $p$ gives
+\[
+ 2+\log p
+ <2L+(2L+5)\log2
+ <4L+5<8L.
+\]
+Consequently $\Delta<2E/A\le\tau$.
+The output has $Np<128NA^2L^2$ vertices, which gives the sparse bound.
+Since $E\le N(N-1)/2$, the worst-case bound follows.
+All construction steps use integer arithmetic and exact rational
+rounding, and enumerating all vertex pairs takes polynomial time.
+\end{proof}
+
+The integer $Q$ is a known common scale, not the number of output edges.
+This suffices for both the gap comparison and approximation ratios.

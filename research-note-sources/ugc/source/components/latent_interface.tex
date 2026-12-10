@@ -1,0 +1,70 @@
+\section{The latent gadget used by the verifier}\label{sec:latent-interface}
+
+The verifier needs additive noise with two different effects. It should
+rarely change an honest nonlinear evaluation, while sufficiently many
+linear measurements that distinguish enough output directions should
+detect it with constant probability.
+The following theorem supplies exactly these properties. Its construction
+and quantitative analysis are proved in Appendices~\ref{sec:latent-construction}
+and~\ref{app:rank}. The remaining reduction uses only this interface.
+
+\begin{theorem}[Noise with low output error and a detection threshold]
+\label{thm:quantitative-latent}
+For every $0<p\le1$, define
+\begin{equation}\label{eq:quantitative-latent-parameters}
+ R=\lceil4p^{-3}\rceil,\qquad d=3R^2+5R,\qquad
+ b=3d,\qquad \rho=b+1=9R^2+15R+1.
+\end{equation}
+For every integer $\ell\ge\rho$, there are a finite binary space
+$V\supset K=\mathbb F_2^\ell$, a map $C:V\to K$, and a rational noise law
+$\mu$ such that
+\[
+ C(x+k)=C(x)+k\quad(x\in V,k\in K),\qquad
+ \mathbb P_{x\text{ uniform},\,a\sim\mu}[C(x+a)\ne C(x)]\le p,
+\]
+where $x$ and $a$ are independent. Every linear subspace $G\le V^*$ whose
+restriction to $K$ has rank at least $\rho$ satisfies
+\[
+ \mathbb P_{a\sim\mu}[\exists g\in G:g(a)=1]\ge\frac2{15}>\frac18.
+\]
+Thus $\rho=O(p^{-6})$. For rational $p$, all finite data can be found by a
+terminating deterministic algorithm.
+\end{theorem}
+
+\paragraph{How the gadget works.}
+A quadratic map over a larger binary field supplies an exact update law.
+A rank argument bounds how many update directions a family of linear
+measurements can miss. In the recursive construction, noise enters
+one leaf. Each level reduces the chance that the nonlinear output
+changes by the same fixed factor. A comparison with a coupon-collector
+process shows that enough linear observations survive to detect the leaf
+noise. The comparison is made without conditioning on the absence of later
+exceptional losses.
+
+The recursion initially represents an output translation in several ways.
+Identifying exactly the invisible translations makes the output a
+subspace of the input. An enlargement step then allows its dimension $\ell$
+to be chosen after the detection threshold $\rho$ has been fixed. This
+order is what permits the gadget to be combined with the inverse theorem.
+
+The table summarizes the parameters.
+\begin{center}
+\begin{tabular}{@{}lp{0.77\linewidth}@{}}
+\hline
+$R$ & Internal rank tracked through the recursive construction.\\
+$\rho$ & Final restriction rank sufficient to detect the noise.\\
+$r_s$ & Row--column slice complexity supplied by the matrix inverse.\\
+$\ell$ & Output dimension, chosen after $\rho$ and $r_s$.\\
+$V$ & Ambient input space containing $K=\F^\ell$.\\
+\hline
+\end{tabular}
+\end{center}
+The bound $\rho=O(p^{-6})$ controls the detection threshold. The ambient
+dimension and the final alphabet can still be enormous.
+
+Appendix~\ref{app:rank} also gives two secondary refinements. A Fourier
+argument proves that any uniform threshold at fixed detection probability
+must be $\Omega(p^{-1})$ (Proposition~\ref{prop:latent-converse}). Exactly
+balanced coordinate changes preserve the nonlinear update law and the
+uniform control of adaptive linear observations, while reducing the number
+of orientation branches (Proposition~\ref{prop:balanced-orientations}).

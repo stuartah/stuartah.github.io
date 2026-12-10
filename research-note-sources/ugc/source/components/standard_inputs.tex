@@ -1,0 +1,248 @@
+% Original exposition of established inputs; no external source prose is copied.
+\section{Established inputs and their precise scope}\label{sec:standard-inputs}
+
+The reduction uses H\aa stad's parity gap, the Ellis--Kindler--Lifshitz
+Fourier level inequality, and Dinur--Steurer parallel repetition.
+We state them and derive the matrix inverse bound needed below.
+Their proofs are external. All arguments specific to this reduction are
+included. None assumes Unique Games hardness.
+
+\subsection{A weighted parity promise gap}
+
+A weighted parity instance consists of a finite variable set and a nonempty
+list of equation occurrences
+\[
+ x_{v_{e,1}}+x_{v_{e,2}}+x_{v_{e,3}}=b_e,
+ \qquad b_e\in\F,
+\]
+with positive rational weights $\omega_e$ whose sum is one. Distinct
+occurrences have distinct identifiers, even when their equations coincide.
+The three variable identifiers within an occurrence may repeat at this
+stage. Its optimum, denoted $\operatorname{OPT}(\mathcal E)$, is the largest
+weighted fraction of satisfied occurrences.
+
+\begin{theorem}[H\aa stad's parity gap, established input]
+\label{ext:parity}
+For every fixed rational $0<\xi<1/2$, there is a deterministic
+polynomial-time reduction from $\mathrm{3SAT}$ to weighted parity instances
+with binary-encoded rational weights such that
+\[
+\begin{aligned}
+ \varphi\text{ satisfiable}
+   &\Longrightarrow \operatorname{OPT}(\mathcal E_\varphi)\ge1-\xi,\\
+ \varphi\text{ unsatisfiable}
+   &\Longrightarrow \operatorname{OPT}(\mathcal E_\varphi)\le\tfrac12+\xi.
+\end{aligned}
+\]
+The running-time polynomial and its constants may depend on $\xi$.
+\end{theorem}
+
+This is the promise-gap consequence of the proof of
+\cite[Theorem~5.4]{hastad}, rather than merely its ratio-hardness statement.
+That proof chooses a fixed dyadic verifier parameter $d>0$, gives
+completeness $1-d$ and soundness at most $(1+d)/2$, and writes one weighted
+parity equation for every verifier choice. The weight is the rational
+probability of that choice. Both the enumeration and the weight calculation
+are polynomial for fixed $d$. Choose $d\le\xi$, and omit zero-probability
+choices, to obtain the stated form. Distinct-variable preprocessing and the
+ordinary equation--variable projection game are proved in the construction
+section, so they introduce no additional hardness input.
+
+\subsection{An explicit inverse theorem for matrix sets}
+
+Put $\mathcal M_{\ell,m}=\Hom(\F^m,\F^\ell)$, with uniform
+probability measure. For a nonempty set $D\subseteq\mathcal M_{\ell,m}$,
+write $\operatorname{dens}(D)$ for its density. Its \emph{retention} is the
+probability that a uniform matrix in $D$ stays in $D$ after a rank-one
+update:
+\[
+ \operatorname{ret}_{\rm mat}(D)
+  =\Prob[M+al^\top\in D\mid M\in D],
+ \qquad a\in\F^\ell,\quad l\in\F^m
+ \quad\text{independent and uniform}.
+\]
+Zero is allowed in both samples. This is the ordinary \emph{shortcode}
+walk used below.
+
+A slice of complexity $c$ is a nonempty affine coset
+\[
+ M_0+\Hom(\F^m/Q,W_0),
+ \qquad Q\le\F^m,\quad W_0\le\F^\ell,
+ \qquad c=\dim Q+\operatorname{codim}W_0.
+\]
+Here the linear maps in the displayed subspace vanish on $Q$ and have
+image in $W_0$. Equivalently, choosing bases of $Q$ and $W_0^\perp$
+expresses the slice by column and row equations
+\begin{equation}\label{ext:eq-slice}
+ Mq_j=M_0q_j\quad(1\le j\le\dim Q),
+ \qquad d_i^\top M=d_i^\top M_0
+     \quad(1\le i\le\operatorname{codim}W_0).
+\end{equation}
+A set is called \emph{$(t,\alpha)$-restriction global} if its density
+is at most $\alpha$ on every slice of complexity at most $t$. Complexity-zero
+slices are included, so this also requires $\operatorname{dens}(D)\le\alpha$.
+
+The Fourier characters are
+$\chi_J(M)=(-1)^{\operatorname{Tr}(JM)}$, indexed by
+$J\in\Hom(\F^\ell,\F^m)$. For a function $f$, let $f^{=d}$ be its
+orthogonal projection onto the characters whose indexing map has rank $d$.
+Its squared $2$-norm is their total squared Fourier mass. Ranks exceeding
+$\min\{\ell,m\}$ have zero mass.
+
+\begin{theorem}[Ellis--Kindler--Lifshitz level inequality, established input]
+\label{ext:level}
+Let $d\ge1$ and $0<\alpha\le1$. If
+$1_D:\mathcal M_{\ell,m}\to\{0,1\}$ is
+$(d,\alpha)$-restriction global, then
+\begin{equation}\label{ext:eq-level}
+ \|1_D^{=d}\|_2^2\le2^{30d^2}\alpha^{1/4}\operatorname{dens}(D).
+\end{equation}
+This holds for all positive finite dimensions $\ell,m$.
+\end{theorem}
+
+This is \cite[version~2, Corollary~8.2]{ekl}, specialized to the binary
+field. Their restrictions are exactly the affine cosets defined above:
+a restriction fixes a map on a subspace of its domain and fixes its
+composition with the quotient by a subspace of its codomain. For an
+indicator function its squared $2$-norm on a restriction is the set's
+relative density there. The inequality has an explicit constant and no
+large-dimension hypothesis.
+
+\begin{corollary}[Effective matrix-set inverse theorem]
+\label{ext:set-inverse}\label{ext:matrix-set}\label{input:inverse}
+For rational $0<\eta<1$, choose
+\begin{equation}\label{ext:eq-inverse-parameters}
+ r_s=\min\{j\in\mathbb N:2^{-j}\le\eta/2\},
+ \qquad \alpha=2^{-128r_s^2}.
+\end{equation}
+Then $r_s\ge2$, and for every pair of positive dimensions $\ell,m$, any
+nonempty $D\subseteq\mathcal M_{\ell,m}$ with
+$\operatorname{ret}_{\rm mat}(D)\ge\eta$ has density greater than
+$\alpha$ in a nonempty slice with total row--column complexity at most
+$r_s$. In particular, the slice has at most $r_s$ row equations and at
+most $r_s$ column equations. All these constants are effective, rational
+where appropriate, and chosen before the dimensions.
+\end{corollary}
+
+\begin{proof}
+Let $\mathsf P$ be the averaging operator for this walk.
+For a frequency $J$, averaging first over $l$ and then over $a$ gives
+\[
+ \mathsf P\chi_J(M)
+ =\chi_J(M)\E_{a,l}(-1)^{l^\top Ja}
+ =\chi_J(M)\Prob_a[Ja=0]
+ =2^{-\rank J}\chi_J(M).
+\]
+Thus, for $f=1_D$ and $d_D=\operatorname{dens}(D)>0$,
+\begin{equation}\label{ext:eq-retention-spectrum}
+ \operatorname{ret}_{\rm mat}(D)
+ =\frac{\langle f,\mathsf P f\rangle}{d_D}
+ =\frac{1}{d_D}\sum_{d\ge0}2^{-d}\|f^{=d}\|_2^2.
+\end{equation}
+This identity is exact in every dimension, including updates with $a=0$
+or $l=0$.
+
+Suppose every slice of complexity at most $r_s$ has density at most
+$\alpha$. Then $D$ is $(d,\alpha)$-restriction global for each
+$1\le d\le r_s$, and Theorem~\ref{ext:level} applies to those levels.
+At level zero, $\|f^{=0}\|_2^2=d_D^2\le\alpha d_D
+\le\alpha^{1/4}d_D$. Parseval's identity gives
+$\sum_d\|f^{=d}\|_2^2=d_D$, so
+\[
+\begin{aligned}
+ \operatorname{ret}_{\rm mat}(D)
+ &\le (r_s+1)2^{30r_s^2}\alpha^{1/4}+2^{-r_s-1}\\
+ &= (r_s+1)2^{-2r_s^2}+2^{-r_s-1}\\
+ &\le2^{-r_s}+2^{-r_s-1}
+ \le\frac{3\eta}{4}<\eta.
+\end{aligned}
+\]
+The penultimate estimate uses $r_s+1\le2^{r_s}$ and $r_s^2\ge r_s$.
+If either matrix dimension is below a listed rank level, that level has
+zero mass and the same upper bound holds. The contradiction proves that
+some slice of complexity at most $r_s$ has density greater than $\alpha$.
+\end{proof}
+
+\begin{corollary}[Constant-fiber extraction]\label{ext:matrix-fiber}
+With the parameters in \eqref{ext:eq-inverse-parameters}, let $Y$ be any
+finite set and $f:\mathcal M_{\ell,m}\to Y$. If
+\[
+ \Prob[f(M)=f(M+al^\top)]\ge\eta,
+\]
+then some $u\in Y$ and some slice of complexity at most $r_s$ satisfy
+$\Prob[f(M)=u\mid M\text{ in the slice}]>\alpha$.
+The parameters are independent of $|Y|$. No folding hypothesis is needed.
+\end{corollary}
+
+\begin{proof}
+Equality acceptance is the weighted average of the retentions of the
+nonempty fibers $f^{-1}(u)$, with weights equal to their uniform masses.
+One fiber has retention at least $\eta$. Apply
+Corollary~\ref{ext:set-inverse} to it.
+\end{proof}
+
+This uses established shortcode expansion, not a new expansion theorem.
+The constant-fiber argument already appears in
+\cite[Lemma~2.3]{bks}. The earlier Grassmann-chart route derives the same
+qualitative inverse statement from
+\cite[2018 revision~2, Theorem~1.12]{kms}, by embedding $M$ as the graph
+of $M^\top$ and converting interval restrictions to row and column
+constraints. The explicit level inequality gives shorter parameter
+selection and avoids the large-dimension comparisons in that route.
+
+\subsection{Parallel repetition with arbitrary answer alphabets}
+
+A finite bipartite projection game has question sets $U,V$, finite answer
+alphabets on each side, and a probability distribution on constraint
+occurrences $e=(u_e,v_e,\pi_e)$. Here $\pi_e$ maps an answer at $u_e$ to
+its required answer at $v_e$; partial maps can also be permitted.
+Its classical value is the maximum acceptance probability over answer
+functions, each depending only on that side's question. Parallel
+occurrences and arbitrary nonnegative occurrence weights are allowed.
+The product $G^{\otimes n}$ samples $n$ independent occurrences and
+accepts only when all $n$ coordinate constraints are satisfied.
+
+\begin{theorem}[Dinur--Steurer, established input]
+\label{ext:parallel}\label{input:repetition}
+If a finite projection game has $\operatorname{val}(G)\le\rho<1$, then
+for every positive integer $n$,
+\begin{equation}\label{ext:eq-exact-repetition}
+ \operatorname{val}(G^{\otimes n})
+   \le\left(\frac{2\sqrt\rho}{1+\rho}\right)^{n/2}.
+\end{equation}
+In particular, for $0<g<1$,
+\begin{equation}\label{ext:eq-repetition}
+ \operatorname{val}(G)\le1-g
+ \quad\Longrightarrow\quad
+ \operatorname{val}(G^{\otimes n})\le(1-g^2/16)^n.
+\end{equation}
+These bounds are independent of the question-set sizes and answer-alphabet
+sizes, and require no regularity of the question distribution.
+\end{theorem}
+
+Equation~\eqref{ext:eq-exact-repetition} is
+\cite[Theorem~1.1]{ds}, and \eqref{ext:eq-repetition} is its
+Corollary~1.2. Section~2.1 explicitly allows weighted and parallel edges;
+Section~2.2 defines the independent product used here. Interchanging the
+prover names matches their convention for the projection direction.
+Different side alphabets can be placed in a common alphabet by permitting
+accepting answers only of the required type. For completeness, if
+$\rho=1-g$, the per-coordinate factor in
+\eqref{ext:eq-exact-repetition} is
+\[
+ \left(1-\frac{g^2}{(2-g)^2}\right)^{1/4}
+ \le1-\frac{g^2}{4(2-g)^2}
+ \le1-\frac{g^2}{16},
+\]
+where the first inequality is the tangent-line bound for the concave
+function $x\mapsto(1-x)^{1/4}$.
+
+Private randomness and shared randomness independent of the questions do
+not improve classical value. Fix all such randomness before questions
+arrive to obtain deterministic answer functions, and average their success
+probabilities. This does not apply to advice correlated with questions
+on the other side. The soundness proof
+explicitly reconstructs local answer functions on clean coordinates before
+invoking Theorem~\ref{ext:parallel}. The final conversion to a simple
+unweighted bipartite game is also proved directly, without a separate
+degree regularization theorem.

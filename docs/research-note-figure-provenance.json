@@ -1,0 +1,10 @@
+{
+  "direct-maxcut": {
+    "source_note": "Direct_MaxCut_Research_Note_v1.pdf",
+    "source_figure": "fig/tree_traversal.pdf",
+    "source_figure_sha256": "67b8e990175245e6e7a40541aa5b111c55be8fb2ab04b8f62fc2f3e79485d2d7",
+    "website_asset": "assets/research-notes/direct-maxcut.svg",
+    "note_version": "1.0"
+  },
+  "conversion": "The existing single-page PDF figures were exported to SVG with text outlined, preserving their vector artwork."
+}

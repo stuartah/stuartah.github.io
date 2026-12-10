@@ -1,0 +1,50 @@
+\section{Source comparison and finite checks}\label{app:checks}
+The points of comparison are the pinned OpenAI manuscript
+\cite[Lemma 3.3, Eq.~(3.14) and Appendix B]{openai} and Kintali's
+26 October exposition, accessed on 10 December 2026.
+Kintali's Proposition 2.1 contains the nested subset cost.
+Section 2.3 derives the coefficient expansion and Section 4.1 controls
+rational arithmetic. The present note replaces those two local steps.
+The spectral construction, conditional-expectation placement,
+bounded-occurrence reduction and use of ordinary decision sparsification
+are retained and attributed. The OpenAI source is pinned to the commit
+in the bibliography. Source checksums and the comparison record are
+included with the editable source.
+
+The source ZIP contains the original checking scripts, their exact
+result files, and SHA-256 checksums in
+\texttt{source/source\_manifest.json}. The counts below refer to those checks.
+
+The accompanying standard-library Python checks use exact integers
+and explicitly specified residue rings. The retained recovery suite
+covers the cases in Table~\ref{tab:checks}.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Cases\\
+\midrule
+Multilinear basis recovery, $N\le6$ & 20,935\\
+Nonmultilinear monomial recovery & 106,016\\
+Independently selected assignment-dependent families & 84\\
+Prime-power Hermite reconstruction, including $J>p$ & 1,211\\
+Small CNFs counted by exhaustive search & 2,482\\
+\bottomrule
+\end{tabular}
+\caption{Finite algebraic checks retained from the original recovery
+note. The CNF tests check the count-to-residue interface.}
+\label{tab:checks}
+\end{table}
+A further differential check implements the weighted group sum on 36
+small supplied deformation configurations and compares 180 recovered
+node jets and 36 full reconstructions with direct exact-rational
+summation. It includes
+nontrivial inter-group measurements, non-Boolean rational values and
+jet lengths larger than the residue characteristic.
+
+These computations check local formulas and arithmetic on finite examples.
+They do not implement the full spectral construction at its
+asymptotic threshold, prove sparsification, certify the complete SAT
+algorithm or establish novelty. The mathematical proofs above carry
+the general statements. No Lean development or independent human
+referee certification is supplied by this note.

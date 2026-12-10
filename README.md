@@ -1,6 +1,6 @@
 # Stuart Hadfield — research website
 
-A small static site for GitHub Pages: a homepage, a publication list, and a news archive. No package installation or application server is required. The owner-selected design is Quiet modern with the Ink and blue palette, using a fixed light appearance. The new owner-supplied portrait is retained byte for byte in `assets/stuart-hadfield.jpg` and framed with CSS; no image retouching is applied.
+A small static site for GitHub Pages: a homepage, publications, research notes, news, and music. No package installation or application server is required. The owner-selected design is Quiet modern with the Ink and blue palette, using a fixed light appearance. The new owner-supplied portrait is retained byte for byte in `assets/stuart-hadfield.jpg` and framed with CSS; no image retouching is applied.
 
 ## Editing
 
@@ -15,6 +15,16 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 Generated HTML is committed so it can also be served directly. `dist/` contains an identical public-only deployment bundle.
+
+## Research Notes
+
+`/research-notes/` lists expositions, proof simplifications and modest extensions of existing work. The three initial notes are version 1.0. Their PDFs and matching source archives are in `assets/research-notes/`. Browse the exact unpacked TeX, checking scripts, figures and finite-check records under `research-note-sources/direct-maxcut/`, `research-note-sources/ugc/` and `research-note-sources/eth/`. Each website GitHub link opens the corresponding source folder. Build instructions, attribution and upstream notices accompany each note.
+
+Edit `data/research-notes.json` for titles, versions, summaries, plain-language additions, source attribution and related reading. The page displays PDF and GitHub links. Only MaxCut has a figure. Its vector artwork is 400 pixels wide on the right, with a 20-pixel gap and a 20-pixel top margin. On narrow screens it stacks below the prose. The original figure checksum is recorded in `docs/research-note-figure-provenance.json`.
+
+The page retains a short introduction and a separate Publications paragraph. AI-generation, unrefereed-status and upstream verification disclosures remain in each PDF. Upstream license and attribution notices are embedded in the PDFs and included in the source folders and archives. No additional license grant is made for the added material. Research notes are kept separate from the publication bibliography, homepage selected papers and news feed. The shared builder, sitemap and deployment bundle preserve the page and navigation during scheduled publication refreshes.
+
+These notes were approved for initial public posting on 10 December 2026. Keep version 1.0 for this release. Make later version increments sparingly for substantive revisions, and record small corrections by date in each changelog.
 
 ## Publications
 
@@ -69,4 +79,4 @@ Google decides whether and when to index pages. Requests and sitemaps help disco
 
 `/music/` contains a short Ponderosa biography and three recordings, and is linked from the shared primary navigation and footer. `data/music.json` maintains the biography, album descriptions, track order, durations and sources. The original YouTube artwork thumbnail is retained in `assets/ponderosa-attack-of-the-rosa.jpg`. All ten Rosa tracks link directly to their start times in the full-album video.
 
-Fairview uses 192 kbps MP3 listening copies made from the original 320 kbps files; CDIS retains its original 128 kbps MP3 files. Each track has native playback controls, and Play album starts an ordered sequence. Starting another player pauses the previous one. Preload is disabled, and there are no download links. Native download controls are suppressed where supported, but public playback cannot prevent copying. Original source filenames and original/public checksums are in `docs/ponderosa-audio-provenance.json`; historical research and source limits are in `docs/ponderosa-archive-research.md`. The generator builds all four pages, so scheduled publication refreshes retain the Music page and navigation.
+Fairview uses 192 kbps MP3 listening copies made from the original 320 kbps files; CDIS retains its original 128 kbps MP3 files. Each track has native playback controls, and Play album starts an ordered sequence. Starting another player pauses the previous one. Preload is disabled, and there are no download links. Native download controls are suppressed where supported, but public playback cannot prevent copying. Original source filenames and original/public checksums are in `docs/ponderosa-audio-provenance.json`; historical research and source limits are in `docs/ponderosa-archive-research.md`. The generator builds all five pages, so scheduled publication refreshes retain the Music page and navigation.

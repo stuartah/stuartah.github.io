@@ -1,0 +1,811 @@
+{
+  "status": "passed",
+  "seed": 21458,
+  "python_version": "3.12.16",
+  "arithmetic": "exact Python integers and explicitly specified residue rings",
+  "single_subset_identity": {
+    "n_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "q_values": "every integer 0 <= q <= n",
+    "exhaustive_multilinear_basis_checks": 20935,
+    "exhaustive_nonmultilinear_monomial_checks": 106016,
+    "independent_random_x_dependent_families": 84,
+    "includes_n_zero_and_q_zero": true,
+    "status": "passed"
+  },
+  "modular_hermite": {
+    "configurations": [
+      {
+        "n": 0,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 3,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 0,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 3,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 0,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 5,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 0,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 5,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 0,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 7,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 0,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 7,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 1,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 9,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 1,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 9,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 1,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 25,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 1,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 25,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 1,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 49,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 1,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 49,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 2,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 27,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 2,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 27,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 2,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 125,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 2,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 125,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 2,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 343,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 2,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 343,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 3,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 81,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 3,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 81,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 3,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 625,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 3,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 625,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 3,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 2401,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 3,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 2401,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 4,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 243,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 4,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 243,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 4,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 3125,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 4,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 3125,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 4,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 16807,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 4,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 16807,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 5,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 729,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 5,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 729,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 5,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 15625,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 5,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 15625,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 5,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 117649,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 5,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 117649,
+        "dimension_QJ": 36
+      },
+      {
+        "n": 6,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 4,
+        "modulus": 2187,
+        "dimension_QJ": 8
+      },
+      {
+        "n": 6,
+        "p": 3,
+        "node_count_Q": 2,
+        "multiplicity_J": 5,
+        "modulus": 2187,
+        "dimension_QJ": 10
+      },
+      {
+        "n": 6,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 6,
+        "modulus": 78125,
+        "dimension_QJ": 18
+      },
+      {
+        "n": 6,
+        "p": 5,
+        "node_count_Q": 3,
+        "multiplicity_J": 7,
+        "modulus": 78125,
+        "dimension_QJ": 21
+      },
+      {
+        "n": 6,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 8,
+        "modulus": 823543,
+        "dimension_QJ": 32
+      },
+      {
+        "n": 6,
+        "p": 7,
+        "node_count_Q": 4,
+        "multiplicity_J": 9,
+        "modulus": 823543,
+        "dimension_QJ": 36
+      }
+    ],
+    "configuration_count": 42,
+    "all_multiplicities_exceed_characteristic": true,
+    "basis_reconstructions": 875,
+    "random_polynomial_reconstructions": 336,
+    "total_reconstructions": 1211,
+    "status": "passed"
+  },
+  "sat_count_residue": {
+    "exhaustive_cnfs_n_at_most_two": 2066,
+    "selected_cnfs_n_three_to_six": 416,
+    "total_cnfs": 2482,
+    "residue_checks": 7446,
+    "observed_n_count_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        5,
+        17
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        5,
+        20
+      ],
+      [
+        5,
+        21
+      ],
+      [
+        5,
+        22
+      ],
+      [
+        5,
+        24
+      ],
+      [
+        5,
+        25
+      ],
+      [
+        5,
+        26
+      ],
+      [
+        5,
+        28
+      ],
+      [
+        5,
+        32
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        6,
+        17
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        6,
+        23
+      ],
+      [
+        6,
+        24
+      ],
+      [
+        6,
+        25
+      ],
+      [
+        6,
+        26
+      ],
+      [
+        6,
+        27
+      ],
+      [
+        6,
+        28
+      ],
+      [
+        6,
+        29
+      ],
+      [
+        6,
+        30
+      ],
+      [
+        6,
+        31
+      ],
+      [
+        6,
+        32
+      ],
+      [
+        6,
+        33
+      ],
+      [
+        6,
+        34
+      ],
+      [
+        6,
+        36
+      ],
+      [
+        6,
+        39
+      ],
+      [
+        6,
+        40
+      ],
+      [
+        6,
+        42
+      ],
+      [
+        6,
+        48
+      ],
+      [
+        6,
+        50
+      ],
+      [
+        6,
+        56
+      ],
+      [
+        6,
+        64
+      ]
+    ],
+    "fixed_characteristic_negative_controls": [
+      {
+        "p": 3,
+        "n": 2,
+        "count": 3,
+        "count_mod_p": 0,
+        "count_mod_p_power_n_plus_one": 3
+      },
+      {
+        "p": 5,
+        "n": 3,
+        "count": 5,
+        "count_mod_p": 0,
+        "count_mod_p_power_n_plus_one": 5
+      },
+      {
+        "p": 7,
+        "n": 3,
+        "count": 7,
+        "count_mod_p": 0,
+        "count_mod_p_power_n_plus_one": 7
+      }
+    ],
+    "status": "passed"
+  },
+  "limitations": [
+    "Finite supplemental checks are not a proof of the general algebraic identities.",
+    "No spectral construction, incidence schedule, sparsification theorem, or complete SAT algorithm is tested.",
+    "The SAT counts in the interface tests are computed by exhaustive search.",
+    "The script does not verify an ETH refutation, the full proof, or novelty of the recovery identity."
+  ]
+}

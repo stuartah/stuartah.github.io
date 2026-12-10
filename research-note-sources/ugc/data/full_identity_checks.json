@@ -1,0 +1,92 @@
+{
+  "statement": "Exact finite checks are error traps; they do not certify the general proof or NP-hardness.",
+  "quadratic_block_gf2": {
+    "status": "PASS",
+    "field_size": 2,
+    "field_modulus_binary": "0b11",
+    "binary_block_dimension": 3,
+    "field_lines": 7,
+    "metrics": {
+      "line_additivity_pairs": 28,
+      "subspace_additivity_pairs": 448,
+      "vertical_annihilator_frequencies": 56,
+      "polar_membership_cases": 112,
+      "alignment_frequencies": 448,
+      "aggregate_update_pairs": 3136
+    },
+    "scope": "complete GF(2)/GF(4) finite block enumeration"
+  },
+  "quadratic_block_gf4": {
+    "status": "PASS",
+    "field_size": 4,
+    "field_modulus_binary": "0b111",
+    "binary_block_dimension": 6,
+    "field_lines": 21,
+    "metrics": {
+      "line_additivity_pairs": 336,
+      "subspace_additivity_pairs": 86016,
+      "vertical_annihilator_frequencies": 1344,
+      "polar_membership_cases": 5376,
+      "alignment_frequencies": 86016,
+      "aggregate_update_pairs": 5419008
+    },
+    "scope": "complete GF(2)/GF(4) finite block enumeration"
+  },
+  "affine_padding_and_complete_keys": {
+    "status": "PASS",
+    "output_group_size": 4,
+    "blocks": 2,
+    "configurations": 12544,
+    "homogeneous_value_evaluations": 401408,
+    "scope": "all retained/projected, slope/intercept/RHS choices; repeated IDs and separate slots"
+  },
+  "ekl_inverse_numeric_bounds": {
+    "status": "PASS",
+    "cutoff_range": [
+      2,
+      2000
+    ],
+    "rho_range": [
+      1,
+      2000
+    ],
+    "arithmetic": "exact integer exponent comparisons, no floating-point underflow",
+    "scope": "explicit alpha/cutoff and folding-selector numerical inequalities"
+  },
+  "four_edge_translation_normalization": {
+    "status": "PASS",
+    "binary_group_sizes": [
+      2,
+      4
+    ],
+    "endpoint_offset_cases": 72,
+    "interior_assignments": 4160,
+    "scope": "all endpoints/translation offsets; loops included by equal endpoint labels"
+  },
+  "reused_unchanged_component_checks": {
+    "status": "REUSED",
+    "rerun": false,
+    "reason": "unchanged identities already verified in the component-note workflow",
+    "script_relative_path": "source/checks/prior/check_identities.py",
+    "script_sha256": "8a581cce9600b998f7345f3aea27b75ad137171498c88a8cd7e6a9fa930c77e9",
+    "results_relative_path": "data/prior_identity_checks.json",
+    "results_sha256": "907c948b2f428bb3f9e83f92ed5f64ddef39d7bf65b677b95b7c57d2d7aa85b9",
+    "prior_results": {
+      "coupon_chain_exact_moments": "PASS: 168 rank/time examples",
+      "explicit_field_inequalities": "PASS: R=4,...,2000 (proof covers all R)",
+      "table_divergence_exact": "PASS: n=2,4,8; one and two blocks",
+      "shortcode_psd_spectrum": "PASS: all 16 frequencies on 2x2 matrices",
+      "equivariant_fourier_identity": "PASS: all 256 maps, 3 nonzero characters, 3 rational laws"
+    }
+  },
+  "script_sha256": "e5cf402244785f38c326f4aad9ddd3bc07dcbc626c302ee082eb93461173a1ab",
+  "component_snapshots": {
+    "latent_construction.tex": "0921cd54e6779f339c3c2fadc51940c1e803968462b4cdd69740b50569bf9347",
+    "rank_bounds.tex": "3a205a0f17ed5f926f607e7c4fbff83ab462a2a57cd735d12b86f21267dcdae7",
+    "verifier.tex": "fc4e5f64ec3691b97d2972dda9658f07eb6c696034befb4775114464f5d3331d",
+    "standard_inputs.tex": "ca08876cbc12e9eb547d7f31195c5db69b3ffc3e5b5b5d966e5f965616f80c51",
+    "soundness.tex": "bdabe8c60a81c896c5cc82355280638f58e14fa1d05322c66c30180d4e0cc51a",
+    "completion.tex": "ca639f83285e8deddd4d7f1a2f526f7ed6d21ef7080b9563561542d19d39f0ff"
+  },
+  "elapsed_seconds": 1.164
+}

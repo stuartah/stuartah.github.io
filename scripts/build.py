@@ -17,6 +17,7 @@ PAPERS = sorted(json.loads((ROOT / 'data/publications.json').read_text()), key=l
 BY_ID = {p['id']: p for p in PAPERS}
 NEWS = ordered_news(json.loads((ROOT / 'data/news.json').read_text()))
 MUSIC = json.loads((ROOT / 'data/music.json').read_text())
+RESEARCH_NOTES = json.loads((ROOT / 'data/research-notes.json').read_text())
 
 
 def natural_name(name):
@@ -92,6 +93,7 @@ def shell(page, title, description, body, collection=None):
     active = ' aria-current="page"' if page == 'publications' else ''
     news_active = ' aria-current="page"' if page == 'news' else ''
     music_active = ' aria-current="page"' if page == 'music' else ''
+    notes_active = ' aria-current="page"' if page == 'research-notes' else ''
     structured = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!doctype html>
 <html lang="en">
@@ -125,6 +127,7 @@ def shell(page, title, description, body, collection=None):
   <nav id="primary-nav" aria-label="Main navigation">
     <a href="{prefix}#research">Research</a>
     <a href="{prefix}publications/"{active}>Publications</a>
+    <a href="{prefix}research-notes/"{notes_active}>Research Notes</a>
     <a href="{prefix}news/"{news_active}>News</a>
     <a href="{prefix}music/"{music_active}>Music</a>
     <a href="{prefix}#contact">Contact</a>
@@ -133,7 +136,7 @@ def shell(page, title, description, body, collection=None):
 <main id="main">{body}</main>
 <footer class="site-footer wrap">
   <span>Stuart Hadfield</span>
-  <div class="footer-links"><a href="{SCHOLAR}">Google Scholar</a><a href="{ORCID}">ORCID</a><a href="https://arxiv.org/a/hadfield_s_1">arXiv</a><a href="{prefix}music/"{music_active}>Music</a></div>
+  <div class="footer-links"><a href="{SCHOLAR}">Google Scholar</a><a href="{ORCID}">ORCID</a><a href="https://arxiv.org/a/hadfield_s_1">arXiv</a><a href="{prefix}research-notes/"{notes_active}>Research Notes</a><a href="{prefix}music/"{music_active}>Music</a></div>
 </footer>
 <!-- Existing Clicky tracker runs only on the public production hostname. -->
 </body>
@@ -173,6 +176,70 @@ def news_archive():
         for i, entry in enumerate(NEWS)
     ]
     return shell('news', 'News | Stuart Hadfield', 'News from Stuart Hadfield: papers, publications, and talks.', body, collection)
+
+
+def research_notes():
+    entries = []
+    collection = []
+    for position, note in enumerate(RESEARCH_NOTES, 1):
+        ident = e(note['id'], quote=True)
+        title = e(note['title'])
+        destination = note.get('pdf_url') or note.get('github_url')
+        if destination:
+            title = f'<a href="{e(destination, quote=True)}">{title}</a>'
+        resources = []
+        for label, key in [('PDF', 'pdf_url'), ('GitHub', 'github_url')]:
+            if note.get(key):
+                resources.append(f'<a href="{e(note[key], quote=True)}">{label}</a>')
+        resources_html = '<div class="note-links">' + ''.join(resources) + '</div>' if resources else ''
+        metadata = [note['kind']]
+        if note.get('version'):
+            metadata.append('Version ' + note['version'])
+        metadata_html = ' · '.join(e(part) for part in metadata)
+        sources = note.get('sources') or [{'author': note['source_author'], 'title': note['source_title'], 'url': note['source_url']}]
+        source_html = '; '.join(f'{e(source["author"])}, <a href="{e(source["url"], quote=True)}">{e(source["title"])}</a>' for source in sources)
+        source_label = 'Original sources' if len(sources) > 1 else 'Original source'
+        related = note.get('related_reading', [])
+        related_html = ''
+        if related:
+            links = '; '.join(f'<a href="{e(item["url"], quote=True)}">{e(item["title"])}</a>' for item in related)
+            related_html = f'<p class="note-source">Related reading: {links}.</p>'
+        figure_html = ''
+        if note.get('figure'):
+            figure = note['figure']
+            figure_html = f'''<figure class="note-figure">
+    <img src="../{e(figure['path'], quote=True)}" alt="{e(figure['alt'], quote=True)}" width="{int(figure['width'])}" height="{int(figure['height'])}">
+    <figcaption>{e(figure['caption'])}</figcaption>
+  </figure>'''
+        layout_class = ' has-figure' if figure_html else ''
+        entries.append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
+  <p class="note-meta">{metadata_html}</p>
+  <h2 id="{ident}-title">{title}</h2>
+  <div class="note-body">
+  <div class="note-text">
+  <p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
+  <p class="note-value"><strong>What this adds.</strong> {e(note['value'])}</p>
+  <p class="note-source">{source_label}: {source_html}.</p>
+{related_html}
+{resources_html}
+  </div>
+{figure_html}
+  </div>
+</article>''')
+        collection.append({'@type': 'ListItem', 'position': position,
+                           'url': ORIGIN + '/research-notes/#' + note['id'],
+                           'name': note['title'], 'description': note['summary']})
+    body = '''<div class="wrap notes-page">
+  <section class="page-intro notes-intro" aria-labelledby="notes-title">
+    <h1 id="notes-title">Research Notes</h1>
+    <p>Expositions, proof simplifications, and occasional small extensions of existing work.</p>
+    <p>My original research papers and preprints are listed under <a href="../publications/">Publications</a>.</p>
+  </section>
+  <section class="notes-list" aria-label="Research notes">''' + ''.join(entries) + '''</section>
+</div>'''
+    return shell('research-notes', 'Research Notes | Stuart Hadfield',
+                 'Expository research notes by Stuart Hadfield: proof simplifications, clarifications, and modest extensions of existing work, with original sources credited.',
+                 body, collection)
 
 
 def music():
@@ -320,9 +387,11 @@ def main():
     (ROOT / 'news/index.html').write_text(news_archive())
     (ROOT / 'music').mkdir(exist_ok=True)
     (ROOT / 'music/index.html').write_text(music())
+    (ROOT / 'research-notes').mkdir(exist_ok=True)
+    (ROOT / 'research-notes/index.html').write_text(research_notes())
     (ROOT / 'publications.bib').write_text('\n'.join(bibtex(p) for p in PAPERS))
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n')
-    (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/publications/</loc></url><url><loc>{ORIGIN}/news/</loc></url><url><loc>{ORIGIN}/music/</loc></url></urlset>\n')
+    (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/publications/</loc></url><url><loc>{ORIGIN}/research-notes/</loc></url><url><loc>{ORIGIN}/news/</loc></url><url><loc>{ORIGIN}/music/</loc></url></urlset>\n')
     not_found = '<section class="error-page wrap"><h1>Page not found</h1><p>The page you’re looking for isn’t here.</p><a href="/">Return home</a></section>'
     error = shell('', 'Page not found | Stuart Hadfield', 'Return to Stuart Hadfield’s research website.', not_found).replace('<head>', '<head>\n  <meta name="robots" content="noindex">').replace('href="./', 'href="/').replace('src="./', 'src="/')
     (ROOT / '404.html').write_text(error)
@@ -335,9 +404,9 @@ def main():
             item.unlink()
     for name in ['index.html', '404.html', 'publications.bib', 'robots.txt', 'sitemap.xml', '.nojekyll', 'googlec17f3c4efc3142ce.html']:
         shutil.copy2(ROOT / name, dist / name)
-    for name in ['assets', 'publications', 'news', 'music']:
+    for name in ['assets', 'publications', 'research-notes', 'news', 'music']:
         shutil.copytree(ROOT / name, dist / name, dirs_exist_ok=True)
-    print(f'Built four pages and bibliography for {len(PAPERS)} works.')
+    print(f'Built five pages, {len(RESEARCH_NOTES)} research notes, and bibliography for {len(PAPERS)} works.')
 
 
 if __name__ == '__main__':

@@ -18,6 +18,7 @@ class Page(HTMLParser):
         self.schemas = []
         self.publications = []
         self.news_ids = []
+        self.research_notes = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -32,6 +33,8 @@ class Page(HTMLParser):
             assert attrs.get('data-status') in ('published', 'unpublished', 'thesis')
             assert attrs.get('data-type') in ('journal', 'conference', 'preprint', 'thesis')
             self.publications.append(attrs['id'])
+        if tag == 'article' and 'research-note' in attrs.get('class', '').split():
+            self.research_notes.append(attrs['id'])
         for attr in ('href', 'src'):
             if attr in attrs:
                 self.links.append(attrs[attr])
@@ -54,7 +57,7 @@ class Page(HTMLParser):
 
 def main():
     checked = 0
-    for path in [ROOT / 'index.html', ROOT / 'publications/index.html', ROOT / 'news/index.html', ROOT / 'music/index.html']:
+    for path in [ROOT / 'index.html', ROOT / 'publications/index.html', ROOT / 'research-notes/index.html', ROOT / 'news/index.html', ROOT / 'music/index.html']:
         page = Page()
         source = path.read_text()
         page.feed(source)
@@ -69,6 +72,14 @@ def main():
             entries = ordered_news(json.loads((ROOT.parent / 'data/news.json').read_text()))
             assert page.news_ids == [entry['id'] for entry in entries], 'Archive must retain every approved item in date order.'
             assert len(page.schemas[0]['mainEntity']['itemListElement']) == len(entries)
+        if path.parent.name == 'research-notes':
+            notes = json.loads((ROOT.parent / 'data/research-notes.json').read_text())
+            assert page.research_notes == [note['id'] for note in notes]
+            assert len(page.schemas[0]['mainEntity']['itemListElement']) == len(notes)
+            for note in notes:
+                assert note['summary'].strip() and note['value'].strip()
+                sources = note.get('sources') or [{'url': note['source_url']}]
+                assert all(urlsplit(source['url']).scheme == 'https' for source in sources)
         for link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:
@@ -88,7 +99,7 @@ def main():
     assert len(records) == len({p['id'] for p in records})
     assert sum((ROOT / 'publications.bib').read_text().count('@' + kind + '{') for kind in ('misc', 'article', 'inproceedings', 'incollection', 'phdthesis')) == len(records)
     assert 'https://stuarthadfield.me/sitemap.xml' in (ROOT / 'robots.txt').read_text()
-    print(f'Site checks passed: four pages, {checked} local links/assets, {len(records)} unique publication records.')
+    print(f'Site checks passed: five pages, {checked} local links/assets, {len(records)} unique publication records.')
 
 
 if __name__ == '__main__':

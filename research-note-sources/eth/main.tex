@@ -1,0 +1,604 @@
+% Reorganized and expanded from the private October 28, 2026 recovery note.
+% The ETH theorem and spectral construction are attributed to OpenAI and Kintali.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr,needspace}
+\usepackage{url}
+\usepackage{embedfile}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Htwo}{H_2}
+\newcommand{\trunc}[2]{\bigl[#1\bigr]_{\le #2}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small On the spectral ETH refutation}\rhead{\small\thepage}
+\setlength{\headheight}{14pt}\renewcommand{\headrulewidth}{0pt}
+\title{On the spectral refutation of the\\Exponential Time Hypothesis}
+\author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]
+\small USRA Research Institute for Advanced Computer Science}
+\date{10 December 2026\quad\textnormal{(living draft, version 1.0)}}
+\hypersetup{pdftitle={On the spectral refutation of the Exponential Time Hypothesis},
+pdfauthor={Stuart Hadfield},pdfsubject={AI-assisted exposition and minor proof refinements}}
+\begin{document}
+\embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
+\embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
+\maketitle
+
+\begin{abstract}
+This note explains the recovery and exact arithmetic in OpenAI's
+spectral argument for a claimed refutation of the Exponential Time
+Hypothesis~\cite{openai}, following Kintali's fixed-parameter
+exposition~\cite{kintali}. A Boolean thinning identity combines
+two nested subset enumerations into one, while preserving the separation
+into small variable groups. Arithmetic over a single prime-power ring
+then gives an exact count and an explicit bit-cost bound, using Taylor
+coefficients without factorial division. We include the inherited
+spectral construction and the decision-sparsification wrapper to show
+where these local changes enter the proof. The theorem and spectral
+construction are due to the cited work. The refinements are modest,
+and we make no claim of novelty beyond the comparisons given here.
+They preserve the leading asymptotic rate and give no practical speedup.
+\end{abstract}
+
+\section*{Overview}
+The Exponential Time Hypothesis (ETH) is widely used to argue that exact
+algorithms for many problems cannot avoid exponential running time~\cite[p.~368]{ip}.
+A refutation would change this basis for conditional lower bounds, while
+leaving the question of polynomial-time solvability open.
+
+The starting problem is 3-SAT. We ask whether Boolean variables can be
+assigned values so that every clause, each involving at most three
+literals, is satisfied.
+The cited result~\cite{openai,kintali} gives a deterministic algorithm
+with running time bounded by a polynomial times $2^{\varepsilon n}$ for
+every fixed $\varepsilon>0$, where $n$ is the number of variables.
+The desired rate is chosen before the input. Its constants can be enormous.
+This does not supply a practical solver or a polynomial-time algorithm.
+
+This note explains two small parts of the proof. Repeated terms in nested
+subset sums can be collected into one weighted sum with explicit integer
+weights. Exact arithmetic modulo a sufficiently large prime power then
+recovers the original count of satisfying assignments. These are local
+algebraic simplifications within the cited construction and preserve
+its leading asymptotic rate. The aim is to make clear why recovery is
+exact and which arithmetic operations are valid.
+
+Other proofs and expositions now give complementary routes to the result.
+The focus here is the recovery arithmetic in the OpenAI--Kintali spectral
+argument.
+
+\paragraph{Status (10 December 2026).}
+The cited refutations are unrefereed manuscripts. OpenAI describes its
+release as ``raw research data''~\cite{openai-release}. This note
+reconstructs the written spectral argument. It does not independently
+certify an ETH refutation or audit the upstream formal artifacts.
+The local proof variants here are also unrefereed.
+
+\section{Purpose and proof plan}\label{sec:purpose}
+OpenAI's counting algorithm \cite{openai} and Kintali's simplified
+decision proof \cite{kintali} turn a globally coupled sum over Boolean
+assignments into sums over small groups. A polynomial deformation makes
+this separation possible at selected interpolation nodes. Recovering the
+original count requires several Taylor coefficients at each node, and
+computing those coefficients must preserve the separation.
+
+
+
+This note concerns that recovery step. We replace a sum over a support
+and all its subsets by a single weighted subset sum,
+\begin{equation}\label{eq:saving}
+ \sum_{u=0}^{\min(q,N)}2^u\binom Nu
+ \quad\longrightarrow\quad
+ \sum_{u=0}^{\min(q,N)}\binom Nu,
+\end{equation}
+up to polynomial factors. A second simplification carries out the
+fixed-parameter calculation in one residue ring, avoiding rational
+coefficient-growth estimates. Both changes use standard algebra. Their
+value here is a shorter derivation and an explicit account of the
+algorithm's information and arithmetic costs.
+
+\paragraph{Other proofs and expositions.}
+Anthropic's separate proof~\cite{anthropic} uses recursive tensor
+contraction. Mazor and Pass~\cite{mazor-pass} give an elementary
+alternative based on geographic information retrieval. O'Donnell's
+AI-generated exposition~\cite{odonnell} discusses the OpenAI proof,
+emphasizing parity approximation and a matrix formulation.
+Here we retain OpenAI and Kintali's spectral construction and fixed-rate
+formulation. Dias and Lima~\cite{dias-lima} explain the distinction
+between asymptotic savings and usable algorithms by examining the
+constants and crossover sizes in OpenAI's bounds. Recent consequences
+include deterministic simulations of nondeterministic computation
+\cite{strassle-subercaseaux} and parameterized algorithms under explicit
+SAT and counting premises~\cite{kundu-et-al}. Those consequences use
+results beyond the fixed-rate decision statement reconstructed here.
+
+\Needspace{8\baselineskip}
+The original theorem is much broader than this note's contribution.
+The cited proofs give the following decision formulation, which we
+reconstruct here.
+\begin{theorem}[OpenAI; fixed-rate formulation of Kintali]
+\label{thm:decision}
+For every fixed $\varepsilon>0$, there are positive constants
+$C_\varepsilon,c_\varepsilon$ and a deterministic algorithm deciding
+3-SAT on $n$ declared variables and $m$ explicitly listed clauses in at most
+\[
+ C_\varepsilon(n+m+1)^{c_\varepsilon}2^{\varepsilon n}
+\]
+bit operations.
+\end{theorem}
+The algorithm and its constants may depend on $\varepsilon$, which is
+fixed before the input is given. This suffices to contradict ETH in its
+positive-rate formulation~\cite[p.~368, Theorem 1]{ip}. We do not optimize an input-dependent rate
+or claim priority for the theorem. In particular, the local saving in
+\eqref{eq:saving} does not improve the leading $O(\log s/s)$ rate of the
+fixed-parameter analysis below.
+
+The proof has three parts. Appendix~\ref{app:design} constructs the
+deformation, following the cited spectral argument. Sections~\ref{sec:recovery}--\ref{sec:group}
+recover its Taylor data by the one-subset identity. Sections~\ref{sec:ring}--\ref{sec:decision}
+turn those data into a bit algorithm and apply ordinary decision
+sparsification. Sparsification \cite{ipz} is the only SAT-complexity
+theorem whose proof is not reproduced. This is a reconstruction of the
+written argument, not a verification of either source's formal artifacts.
+
+\paragraph{Conventions.}
+Write $[N]=\{1,\ldots,N\}$. A Boolean vector is also identified with its
+support. We write $x\supseteq U$ when $x_i=1$ for every $i\in U$, and
+$\one_U$ for the indicator of $U$. The weight $|x|$ is the number of its nonzero
+coordinates. Empty products are one. Logarithms have base two unless
+written $\ln$. The notation $\poly_s$ allows constants and polynomial
+degree to depend on the fixed parameter $s$. Input encodings use binary
+variable indices and explicit clause delimiters. All bit bounds include
+reading and preprocessing them.
+
+\section{Recovering a diagonal sum from one subset}\label{sec:recovery}
+The starting identity is OpenAI's Boolean-differences recovery
+\cite[Lemma 3.3 and Eq.~(3.14)]{openai}, also used in
+Kintali's Proposition~2.1~\cite{kintali}. We regroup its two subset
+indices and give the resulting identity over an arbitrary commutative ring.
+
+Let $\A$ be any commutative ring with identity. For a polynomial in $y$,
+$\trunc{f(y)}q$ denotes its terms of degrees zero through $q$. Equivalently,
+it is the distinguished degree-at-most-$q$ representative modulo
+$y^{q+1}$. This convention matters when the representative is evaluated
+at $y=1$.
+
+\begin{lemma}[One-subset recovery]\label{lem:thin}
+For each $x\in\{0,1\}^N$, let
+$p_x(X_1,\ldots,X_N)\in\A[X_1,\ldots,X_N]$ have total degree at most
+$q\ge0$. The dependence of $p_x$ on $x$ is unrestricted. Define
+\begin{equation}\label{eq:S}
+ S(y)=\trunc{
+ \sum_{\substack{U\subseteq[N]\\|U|\le q}}y^{|U|}
+ \sum_{x\supseteq U}(1-y)^{|x|-|U|}p_x(\one_U)
+ }q.
+\end{equation}
+Then
+\begin{equation}\label{eq:readout}
+ S(1)=\sum_{x\in\{0,1\}^N}p_x(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each fixed assignment $x$, use the multilinear representative of
+$p_x$ on the Boolean cube. Reducing positive powers of each variable
+to its first power keeps its values on that cube and preserves the
+degree bound. Write this representative as $\sum_E a_{x,E}X_E$, where
+$X_E=\prod_{i\in E}X_i$ and $|E|\le q$.
+
+Consider the full subset sum
+\[
+ B_x(y)=\sum_{U\subseteq\supp x}
+ y^{|U|}(1-y)^{|x|-|U|}p_x(\one_U).
+\]
+For the monomial $X_E$, this sum is zero if $E\not\subseteq\supp x$.
+Otherwise it is
+\[
+ y^{|E|}\sum_{V\subseteq\supp x\setminus E}
+ y^{|V|}(1-y)^{|x|-|E|-|V|}=y^{|E|}.
+\]
+Thus $B_x(y)=\sum_E a_{x,E}x_Ey^{|E|}$, has degree at most $q$, and
+satisfies $B_x(1)=p_x(x)$. Terms indexed by $|U|>q$ have no coefficient
+of degree at most $q$. Truncating after removing those terms therefore
+still gives $B_x$. Summing over $x$ proves the lemma.
+\end{proof}
+
+For real $0\le y\le1$, the weights describe independently retaining each
+element of $\supp x$ with probability $y$. That interpretation explains
+the identity, but the proof uses only polynomial algebra and is valid
+over rings with zero divisors as well. No random choices are part of
+the algorithm.
+
+\subsection{The weights that merge the two loops}
+Define the integer weights
+\begin{equation}\label{eq:weights}
+ w_k(b)=\sum_{j=0}^{\min(k,b)}(-1)^j\binom bj,
+ \qquad k,b\ge0.
+\end{equation}
+Evaluating the truncated expression in \eqref{eq:S} gives the equivalent
+identity
+\begin{equation}\label{eq:weighted}
+ \sum_xp_x(x)=
+ \sum_{\substack{U\subseteq[N]\\|U|\le q}}
+ \sum_{x\supseteq U}
+ w_{q-|U|}(|x|-|U|)p_x(\one_U).
+\end{equation}
+In the usual Boolean coefficient expansion, an outer support $E$ is
+enumerated and its coefficient is recovered by summing over $U\subseteq E$.
+For fixed $x\supseteq U$, collecting all occurrences of this $U$ gives
+\[
+ \sum_{\substack{U\subseteq E\subseteq\supp x\\|E|\le q}}
+ (-1)^{|E|-|U|}=w_{q-|U|}(|x|-|U|).
+\]
+This is the precise regrouping behind \eqref{eq:saving}.
+The weights themselves need only polynomial work. For $b\ge1$,
+$w_k(b)=0$ when $k\ge b$, and otherwise
+$w_k(b)=(-1)^k\binom{b-1}k$. Also $w_k(0)=1$.
+The closed form follows from Pascal's identity by cancellation of
+adjacent partial binomial sums.
+The generating variable $y$ will let us use these weights without
+coupling the variable groups through their total Hamming weight.
+
+\paragraph{A two-variable example.}
+Fix $x=(1,1)$ and write $p_x(X)=a+bX_1+cX_2$, with $q=1$.
+The three retained subsets give
+\[
+ \trunc{a(1-y)^2+(a+b)y(1-y)+(a+c)y(1-y)}1
+ =a+(b+c)y.
+\]
+At $y=1$ this is $p_x(x)$. In the weighted form it reads
+$-a+(a+b)+(a+c)=a+b+c$. Evaluating the untruncated three-term
+expression at $1$ would instead give zero. Evaluation at $1$ is performed
+after selecting the representative. It is not an operation on the
+quotient ring $\A[y]/(y^{q+1})$ itself.
+
+\section{Preserving the separation into groups}\label{sec:group}
+\subsection{The inherited deformation interface}
+Let $F$ have $N$ declared variables and width at most three, with each
+variable occurring in at most three clauses. Delete tautological clauses,
+repeated literals within a clause and duplicate clauses. An empty clause
+gives count zero. If $N=0$, evaluate the remaining constant formula
+directly. Otherwise retain all declared variables and add a dummy factor
+equal to one, with scope $\{v\}$, for every unused variable $v$.
+Let $I_e$ be the nonempty scope of factor $e$. Then
+\begin{equation}\label{eq:incidences}
+ |I_e|\le3,\qquad \#\{e:v\in I_e\}\le3,\qquad
+ N\le M:=\sum_e|I_e|\le3N.
+\end{equation}
+For a clause put
+\[
+ \Phi_e((X_v)_{v\in I_e})=1-\prod_{v\in I_e}(1-\ell_{e,v}(X_v)),
+\]
+where $\ell_{e,v}(X_v)$ is $X_v$ or $1-X_v$ according to its literal's
+sign. Dummy factors are $\Phi_e=1$. Thus
+$\#F=\sum_x\prod_e\Phi_e((x_v)_{v\in I_e})$.
+
+Fix positive integers $r,Q,R,D$, with $r\ge2$, and a positive rational
+$\tau$. Suppose rational polynomial forms $L_{e,v}(T;X)$ are supplied,
+homogeneous and linear in $X$, such that
+\begin{equation}\label{eq:forms}
+ L_{e,v}(0;X)=X_v,\qquad \deg_T L_{e,v}\le R.
+\end{equation}
+At every integer node $t\in[Q]$ the supplied data satisfy the following conditions.
+\begin{enumerate}
+\item The variables are partitioned into $r$ groups $S_{t,g}$, possibly
+empty, each of size at most $2N/r$.
+\item Each factor $e$ has one assigned group $\sigma_t(e)$.
+\item There are at most $2\tau N$ integer linear measurements in total.
+Each measurement is supported in one group and its coefficient $\ell_1$
+norm is at most $D$.
+\item Each $L_{e,v}(t;X)$ is an explicitly supplied rational linear
+combination of variables in $S_{t,\sigma_t(e)}$ and of the measurements.
+The same assigned group works for all inputs of factor $e$.
+\end{enumerate}
+Appendix~\ref{app:design} derives these data from the original spectral
+construction for the parameters used below. The present section first
+explains the recovery algorithm from this interface.
+
+Define the counting polynomial and recovery order by
+\begin{equation}\label{eq:H}
+ H(T)=\sum_{x\in\{0,1\}^N}\prod_e\Phi_e((L_{e,v}(T;x))_{v\in I_e}),
+ \qquad q=\lfloor3NR/Q\rfloor,\quad J=q+1.
+\end{equation}
+We have $H(0)=\#F$, $\deg H\le MR\le3NR$, and $QJ>3NR$.
+Consequently the first $J$ coefficients of $H(t+z)$ at every $t\in[Q]$
+determine $H$. These truncated Taylor expansions will also be called
+jets. Computing them is the main use of Lemma~\ref{lem:thin}.
+
+\subsection{Low Taylor order gives low Boolean degree}
+Fix a node $t$ and work first in $\A=\Q[z]/(z^J)$. Put
+\begin{align}
+ \Delta L_{e,v}(z;X)&=L_{e,v}(t+z;X)-L_{e,v}(t;X),\label{eq:delta}\\
+ p_x(X)&=\prod_e\Phi_e\bigl((L_{e,v}(t;x)+\Delta L_{e,v}(z;X))_{v\in I_e}\bigr)
+ \pmod{z^J}.\label{eq:px}
+\end{align}
+Every $X$-dependent correction is divisible by $z$. A coefficient of
+$z^j$ can therefore involve at most $j$ such linear corrections and has
+$X$-degree at most $j$. After reduction modulo $z^J$, $p_x$ has total
+$X$-degree at most $q$. The dependence on the summation assignment $x$
+remains in its base values $L_{e,v}(t;x)$, which is why the arbitrary
+family dependence in Lemma~\ref{lem:thin} is useful. Substituting $X=x$
+in \eqref{eq:px} gives
+\[
+ \sum_xp_x(x)=H(t+z)\pmod{z^J}.
+\]
+
+Fix a retained subset $U$. Its corrections
+$\Delta L_{e,v}(z;\one_U)$ are independent of $x$. Write $x_g$ for the
+restriction of $x$ to $S_{t,g}$ and $C_{t,g}x_g$ for that group's
+measurement vector. Enumerate all integer tuples $\mu=(\mu_g)_g$ in
+the measurements' ranges. There are at most $(2D+1)^{2\tau N}$ tuples.
+For fixed $\mu$, the node representation replaces every base form by
+a function of $x_{\sigma_t(e)}$ and $\mu$. Let
+$A_{t,g,U}(x_g;\mu,z)$ be the product of the corrected factors assigned
+to group $g$.
+
+With $U_g=U\cap S_{t,g}$, finite distributivity gives
+\begin{equation}\label{eq:group}
+ \sum_{x\supseteq U}(1-y)^{|x|-|U|}p_x(\one_U)
+ =\sum_\mu\prod_{g=1}^r
+ \left[
+  \sum_{\substack{x_g\in\{0,1\}^{S_{t,g}}\\
+    C_{t,g}x_g=\mu_g,\ x_g|_{U_g}=1}}
+  (1-y)^{|x_g|-|U_g|}A_{t,g,U}(x_g;\mu,z)
+ \right].
+\end{equation}
+Each full assignment has exactly one measurement tuple. Once the tuple
+is fixed, all constraints and all factors separate by group. The exponent
+$|x|-|U|$ also splits into a sum of group weights. These facts prove
+\eqref{eq:group}, including when measurements are redundant. An
+infeasible tuple contributes zero. An empty group has one empty
+assignment.
+
+Compute the right side in $\Q[z,y]/(z^J,y^{q+1})$, multiply by
+$y^{|U|}$, and sum over $|U|\le q$. Select its degree-at-most-$q$
+representative in $y$ and set $y=1$. Lemma~\ref{lem:thin} returns all
+$J$ Taylor coefficients at $t$. Thus carrying a polynomial in $y$
+removes the second subset loop while retaining group separation.
+
+\begin{proposition}[Recovery cost]\label{prop:cost}
+For the supplied fixed-parameter data above, the Taylor data and $H(0)$
+can be recovered with
+\begin{equation}\label{eq:cost}
+ \poly(N+1)
+ \left(\sum_{u=0}^{\min(q,N)}\binom Nu\right)
+ (2D+1)^{2\tau N}2^{2N/r}
+\end{equation}
+coefficient-ring operations. One may use $\Q$, or a residue ring in
+which every supplied rational denominator and every nonzero node
+difference is invertible. The polynomial may depend on the fixed
+parameters.
+\end{proposition}
+\begin{proof}
+For each $U,\mu$, scan each group's assignments separately. Their total
+number is at most $r2^{2N/r}$, rather than $2^N$. All factors,
+measurement constraints and coefficient arrays have polynomial size.
+The bivariate arrays have at most $J(q+1)=O(N^2)$ entries for fixed
+parameters. Even naive multiplication takes polynomial work. There are
+$Q$ nodes. Hermite recovery, as detailed next, is polynomial work in
+their total jet length. This proves \eqref{eq:cost}.
+\end{proof}
+This proposition counts ring operations. It alone does not bound the bit
+length of arbitrary supplied rational coefficients. The explicit fixed
+construction in the appendix supplies the additional arithmetic control.
+
+\section{Exact arithmetic in one prime-power ring}\label{sec:ring}
+For the construction in Appendix~\ref{app:design}, the prime factors of
+all base rational denominators lie in a fixed finite set
+$\mathcal P_s$, independent of $N$. Include the denominators of the
+node representations in this set. Choose once a prime
+$p>\max(Q,2)$ outside $\mathcal P_s$, and perform the arithmetic in
+\begin{equation}\label{eq:ring}
+ \mathcal R_N=\Z/p^{N+1}\Z.
+\end{equation}
+Every base denominator is invertible in this ring. Measurement
+constraints in \eqref{eq:group} are still tested as integer equalities,
+before coefficient arithmetic is reduced modulo $p^{N+1}$.
+
+\begin{lemma}[Hermite recovery without factorial division]\label{lem:hermite}
+Let $\mathcal R$ be a commutative ring and let $t_1,\ldots,t_Q$ have
+invertible pairwise differences. For every $J\ge1$, the coefficients of
+$H(t_i+z)\bmod z^J$ determine every polynomial $H\in\mathcal R[T]$ of
+degree less than $QJ$. Recovery uses polynomially many ring operations
+and inversions of units.
+\end{lemma}
+\begin{proof}
+Write the nodes as $t$ and set
+\[
+ G_t(T)=\prod_{a\ne t}(T-a)^J,\qquad
+ b_t(z)=H(t+z)\pmod{z^J}.
+\]
+The constant coefficient $G_t(t)=\prod_{a\ne t}(t-a)^J$ is a unit.
+The coefficients of $G_t(t+z)^{-1}\bmod z^J$ are consequently obtained
+successively from its constant inverse. The required polynomial is
+\begin{equation}\label{eq:CRT}
+ H(T)=\sum_tG_t(T)
+ \left.\left(\frac{b_t(z)}{G_t(t+z)}\pmod{z^J}\right)\right|_{z=T-t}.
+\end{equation}
+Each term has degree at most $QJ-1$. At node $t$ its jet is $b_t$, and
+at every other node it vanishes to order $J$. The ideals $(T-t)^J$ are
+pairwise comaximal because the node differences are units. A difference
+of two candidate polynomials is therefore divisible by the monic
+polynomial $\prod_t(T-t)^J$, of degree $QJ$, so must be zero. The
+displayed construction has polynomial-size arrays and proves the cost.
+\end{proof}
+
+The Taylor coefficients here, also called Hasse coefficients, are the
+coefficients of $z^j$ in $H(t+z)$. No division by $j!$ occurs. This distinction allows
+$J\ge p$, where ordinary derivatives would lose information in
+characteristic $p$. The required node differences are units in
+\eqref{eq:ring} because their absolute values are less than $p$.
+
+Reducing the rational construction into $\mathcal R_N$ and applying
+Lemma~\ref{lem:hermite} gives $H(0)=\#F$ modulo $p^{N+1}$. Since
+\begin{equation}\label{eq:countbound}
+ 0\le\#F\le2^N<p^{N+1},
+\end{equation}
+its canonical residue is the exact integer count. In particular it is
+nonzero exactly when $F$ is satisfiable. A single fixed field
+$\mathbb F_p$ would not suffice because a positive count divisible by $p$
+would disappear. The growing prime power avoids this issue.
+
+\paragraph{Bit and storage costs.}
+For fixed parameters, $p$ is fixed and each residue uses $O_p(N+1)$ bits.
+Integer measurement values and their coefficients also have polynomial
+bit length. Ring operations and unit inversions have polynomial bit cost.
+The construction, bivariate arrays and interpolation records occupy
+polynomial space, while the exponential loops can be traversed
+sequentially. Choosing $p$ and the fixed spectral tables is finite
+preprocessing absorbed into the parameter-dependent constant. Thus
+\eqref{eq:cost} becomes a bit-operation bound with another polynomial
+factor for this explicit construction.
+
+\section{Parameters and the decision theorem}\label{sec:decision}
+Use the fixed parameters of Kintali's exposition,
+\begin{equation}\label{eq:parameters}
+ r=s,\quad Q=s^4,\quad R=s^3,\quad
+ \tau=s^{-6},\quad D=s^{2s^4},\qquad s\ge64.
+\end{equation}
+Appendix~\ref{app:design} supplies the required data when
+$N\ge N_0(s)=\max(12D^2,2Qr^2)$. Smaller inputs are handled by exhaustive
+search. Their cost is bounded by a constant depending on $s$.
+Now $q=\lfloor3N/s\rfloor$. Writing
+$\Htwo(a)=-a\log_2a-(1-a)\log_2(1-a)$, the elementary entropy bound gives
+\[
+ \sum_{u=0}^{q}\binom Nu\le(N+1)2^{N\Htwo(3/s)}.
+\]
+Table~\ref{tab:costs} shows the resulting exponential costs.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.44\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Enumeration & Contribution to the rate per variable\\
+\midrule
+One subset $U$, $|U|\le q$ & $\Htwo(3/s)$\\[3pt]
+Measurement values & $2s^{-6}\log_2(2s^{2s^4}+1)$\\[3pt]
+Assignments in one group & $2/s$\\
+\bottomrule
+\end{tabular}
+\caption{The rates add because these enumerations are nested. All
+remaining work contributes a polynomial factor for fixed $s$.}
+\label{tab:costs}
+\end{table}
+\begin{samepage}
+Consequently the bounded-occurrence engine has exact counting cost
+\begin{equation}\label{eq:rate}
+ \poly_s(N+m+1)2^{a_sN},\qquad
+ a_s=\Htwo(3/s)+\frac2s+
+ 2s^{-6}\log_2(2s^{2s^4}+1)
+ =O(\log s/s)\longrightarrow0.
+\end{equation}
+\end{samepage}
+Kintali's Proposition 2.1 enumerates $U\subseteq E$ and its displayed
+rate in Eq.~(4.2) has $5/s$ in place of $2/s$. The difference is the
+upper bound $2^q\le2^{3N/s}$ for the removed inner loop. This improves
+a lower-order term while leaving the leading rate unchanged.
+
+\subsection{From general 3-SAT to bounded occurrences}
+We state the external sparsification input in the form used here
+\cite[Corollary 1]{ipz}. For every fixed $\eta>0$, a deterministic
+algorithm writes a 3-CNF $F$ on $n$ declared variables as an OR of at most
+$2^{\eta n}$ formulas, each with at most $C_\eta n$ clauses, in
+$2^{\eta n}\poly_\eta(n+m+1)$ bit operations. The leaves retain the
+declared variables. Their satisfying-assignment sets need not be disjoint.
+Empty and malformed cases are handled by the usual direct preprocessing.
+The theorem assumes well-formed formulas.
+
+For a variable with $d\ge2$ occurrences in a leaf, introduce $d$ copies,
+use one in each old occurrence, and add the implication cycle
+\[
+ (\neg x_1\vee x_2)\wedge\cdots\wedge(\neg x_d\vee x_1).
+\]
+The cycle forces all copies to agree because a one propagates around it, and
+the all-zero assignment is also allowed. Each copy occurs once in an
+old clause and twice in the cycle. Variables with zero or one occurrence
+are retained. The resulting formula is equisatisfiable, has width at most
+three, and has
+\[
+ N\le n+3C_\eta n=:B_\eta n
+\]
+declared variables and at most $4C_\eta n$ clauses. The transformation
+and its output encoding take polynomial time.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision}]
+It suffices to treat positive rational $\varepsilon$, since a smaller
+rational target gives the assertion for any positive real target.
+Set $\eta=\varepsilon/2$, fix the corresponding constant $B_\eta$, and
+choose a fixed $s\ge64$ so large that $a_sB_\eta\le\varepsilon/2$.
+These choices are made before receiving the input. Handle $n=0$
+directly. Otherwise sparsify and apply the copy-cycle reduction to each leaf.
+Run the bounded-occurrence engine on each reduced leaf and accept if
+any count is positive. There are at most $2^{\eta n}$ leaves, so the
+total time, including preprocessing and construction, is
+\[
+ \poly_\varepsilon(n+m+1)
+ 2^{\eta n+a_sB_\eta n}
+ \le \poly_\varepsilon(n+m+1)2^{\varepsilon n}.
+\]
+All choices are deterministic. The constants from small inputs and fixed
+preprocessing are absorbed into $C_\varepsilon$.
+\end{proof}
+Only the final OR uses decision rather than counting. Summing the leaf
+counts would generally double-count solutions. The full count-preserving
+sparsification and optimized counting theorem of the source are outside
+this note's scope.
+
+\section{What the simplifications leave unchanged}\label{sec:limits}
+The recovery still uses signed arithmetic and cancellation. To see why
+one cannot simply replace it by satisfiability tests at the deformed
+nodes, consider $x\wedge\neg x$ and replace both occurrences by
+$\alpha(T)x$, where $\alpha(T)=1-T/(Q+1)$. Its deformed count is
+\[
+ H(T)=\alpha(T)(1-\alpha(T)).
+\]
+Although $H(0)=0$, every $H(t)$, $1\le t\le Q$, is positive. This is an
+illustration of the arithmetic obstruction, not an instance generated
+by the complete spectral construction.
+
+Nor can general interpolation data be shortened without another
+structural argument. If $QJ\le d$, the zero polynomial and
+$\prod_{t=1}^Q(T-t)^J$ have the same $J$ Taylor coefficients at all nodes,
+but different values at zero over $\Q$. Both have degree at most $d$.
+A shortcut would therefore need to use additional structure of the
+particular counting polynomials.
+
+The fixed constants and threshold $N_0(s)$ are enormous. Already
+$\log_{10}N_0(64)\simeq1.2121\times10^8$.
+The note gives no practical SAT solver or benchmark and no new
+complexity-class separation. Its two local refinements use standard
+ingredients and are compared only with the cited sources.
+Appendix~\ref{app:checks} records the finite checks and their limits.
+
+\paragraph{Reuse.}
+This is a modified exposition of the spectral argument in
+OpenAI's \emph{The Exponential Time Hypothesis is False}~\cite{openai},
+following Kintali~\cite{kintali}. The OpenAI source is released in
+\texttt{openai/math} under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
+Upstream material retains its original terms. Licensing of the added exposition
+and original scripts is deferred pending clarification of release rights.
+The upstream license and attribution notice are embedded in this PDF
+and included in the source package.
+
+\bibliographystyle{unsrt}
+\bibliography{bib}
+
+\appendix
+\input{source/components/spectral.tex}
+\input{source/components/checks.tex}
+\end{document}

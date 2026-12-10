@@ -1,0 +1,32 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "CHANGELOG.md": "d31d657143da623b24c32ab4264edc247f8893dfe354ac50350383b83709a23f",
+    "bib.bib": "80f4e3ffe422f5a68dc6898bf6483f6c80fbd036fc7d1e770e5a0432dfc2f43c",
+    "data/README.md": "05cd2b16db659abba884c2385c57d5986473cf783943707e13b3704d2df431c8",
+    "data/current_exact_checks_v06.json": "31ca15ff6e8bbe584d4425e3a2635e9d896d6f4fc534e79ec5128b43eccb429d",
+    "data/v05_symmetric_decoder_checks.json": "8c5864b26370558213952d5785f62f0fd66940c18759878adfcee271b532de0d",
+    "fig/README.md": "60d3d3c6d537488898318578019c3d3736a19550706f2293690620f1c6b17a37",
+    "fig/tree_traversal.pdf": "67b8e990175245e6e7a40541aa5b111c55be8fb2ab04b8f62fc2f3e79485d2d7",
+    "main.tex": "41ac4b20c192d9136f11213c73b619c984c58df60b29b68043585ba040393fee",
+    "source/LICENSE.md": "da983c6820cb1cd83a53259b7eca956f9bd782c6224db5d18517ebc56036644e",
+    "source/NOTICE.txt": "2ab427cc538eabd7dcde606e44c4f382312c20c9ff01feb49b29c5f03c1828ac",
+    "source/README.md": "41105962bfa6b627582d85b467bbc5173b11c9d331a6038bdac0d976a2ba82de",
+    "source/THIRD_PARTY_LICENSE_OpenAI.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source/checks/finite_checks.py": "a03c07d90415caea544de5cc1d26f769397a9e1bb4e0d18a0f82d82bc0591240",
+    "source/checks/folding_checks.py": "6761003475d389fdd52488f8722e191834ff35557cbe6ff58c679386431e2e3c",
+    "source/checks/run_current_checks.py": "813b2357636e6cd5b0adb581b8dd43f232cc70498dd8e189e2c488ee342c5704",
+    "source/checks/v05_symmetric_decoder_checks.py": "e669bc373ee39ecb417244079bed9b97353150621b3b007f78f28622f8cd684f",
+    "source/components/affine_input.tex": "83d2e58cb6ae647e46c1fd1fb28044c1ee3bb5f38f3a4b75dd4073fa805d49b9",
+    "source/components/analytic_proofs.tex": "b487383f0c323284400e72f1a1ade597348ab249985d56c390b2fc99acd4864a",
+    "source/components/comparison.tex": "ca79dab71647cbc36aee86d0f89ab857febd44b24dbb08d800a409fb13182c0d",
+    "source/components/hash_extract.tex": "b3eb5687969fd417b0a4977a7867202f7a0a31cb5f8256d52a76cab4767a3c84",
+    "source/components/hidden_decode.tex": "5b9c5a83b1a15bd778b05437add13ac37b6775fee1408900c3b338545ee7a4d8",
+    "source/components/structure.tex": "4d88f55e3cc0886788245446ec3744b39697c14123b6cac3545d6ec7516e46aa",
+    "source/components/tree.tex": "cae67a785d46b66b475b5d0be9540b7c6d58a9e08f9bac4da3915573db938116",
+    "source/components/unweighted.tex": "f47783274c8bd2903ff2a13cbabd19d25fec31736d51df491af0cb6931fa0dc1",
+    "source/generate_tree_figure.py": "2a5ebb7ae092f3c9cc7a90fc8ed47bc21a55fcaf61fdd5f03658e8d66790cfac",
+    "source/upstream_source.json": "1dc73b14068683f9f598b8582931e4cc3b7f62a52e54ff9e82ebf61f90c1bce5",
+    "source/website_entry.md": "307a1f65462b39d9908dab358cebc9f1bdfba67fe318a10ee6c4a02216f4840b"
+  }
+}

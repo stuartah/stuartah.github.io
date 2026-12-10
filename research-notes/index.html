@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Notes | Stuart Hadfield</title>
+  <meta name="description" content="Expository research notes by Stuart Hadfield: proof simplifications, clarifications, and modest extensions of existing work, with original sources credited.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://stuarthadfield.me/research-notes/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Notes | Stuart Hadfield">
+  <meta property="og:description" content="Expository research notes by Stuart Hadfield: proof simplifications, clarifications, and modest extensions of existing work, with original sources credited.">
+  <meta property="og:url" content="https://stuarthadfield.me/research-notes/">
+  <meta property="og:image" content="https://stuarthadfield.me/assets/stuart-hadfield.jpg">
+  <meta property="og:image:alt" content="Stuart Hadfield">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://stuarthadfield.me/research-notes/", "name": "Research Notes | Stuart Hadfield", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://stuarthadfield.me/research-notes/#direct-maxcut", "name": "On the proof of optimal hardness of approximation for MaxCut", "description": "OpenAI’s direct proof settles how well MaxCut can be efficiently approximated. Improving on the Goemans–Williamson algorithm’s worst-case guarantee of about 87.86% of the optimum is NP-hard. The proof is independent of the Unique Games Conjecture (UGC). This note explains the argument and simplifies a key step."}, {"@type": "ListItem", "position": 2, "url": "https://stuarthadfield.me/research-notes/#unique-games", "name": "On the latent-noise proof of the Unique Games Conjecture", "description": "OpenAI’s proof resolves the Unique Games Conjecture (UGC), a longstanding major open problem about the limits of approximation algorithms. Through earlier reductions, it also implies the optimal Max-Cut hardness result described above. This note explains their proof using specially chosen noise and offers small simplifications and clarifications."}, {"@type": "ListItem", "position": 3, "url": "https://stuarthadfield.me/research-notes/#eth-recovery", "name": "On the spectral refutation of the Exponential Time Hypothesis", "description": "A focused companion to OpenAI and Kintali’s spectral argument for the claimed ETH refutation. It explains how calculations on small groups of variables combine to count solutions exactly, alongside other recently published proof routes."}]}}</script>
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="../" aria-label="Stuart Hadfield, home">Stuart Hadfield</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu</button>
+  <nav id="primary-nav" aria-label="Main navigation">
+    <a href="../#research">Research</a>
+    <a href="../publications/">Publications</a>
+    <a href="../research-notes/" aria-current="page">Research Notes</a>
+    <a href="../news/">News</a>
+    <a href="../music/">Music</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main"><div class="wrap notes-page">
+  <section class="page-intro notes-intro" aria-labelledby="notes-title">
+    <h1 id="notes-title">Research Notes</h1>
+    <p>Expositions, proof simplifications, and occasional small extensions of existing work.</p>
+    <p>My original research papers and preprints are listed under <a href="../publications/">Publications</a>.</p>
+  </section>
+  <section class="notes-list" aria-label="Research notes"><article class="research-note has-figure" id="direct-maxcut" aria-labelledby="direct-maxcut-title">
+  <p class="note-meta">Exposition and proof variants · Version 1.0</p>
+  <h2 id="direct-maxcut-title"><a href="../assets/research-notes/Direct_MaxCut_Research_Note_v1.pdf">On the proof of optimal hardness of approximation for MaxCut</a></h2>
+  <div class="note-body">
+  <div class="note-text">
+  <p class="note-summary"><strong>Summary.</strong> OpenAI’s direct proof settles how well MaxCut can be efficiently approximated. Improving on the Goemans–Williamson algorithm’s worst-case guarantee of about 87.86% of the optimum is NP-hard. The proof is independent of the Unique Games Conjecture (UGC). This note explains the argument and simplifies a key step.</p>
+  <p class="note-value"><strong>What this adds.</strong> Shortens the argument that recovers useful information from a very good cut. It spells out what information each part of the proof can use, making the reasoning easier to follow and check. The main result and construction are due to OpenAI.</p>
+  <p class="note-source">Original source: OpenAI, <a href="https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf">A Direct Proof of Optimal Max-Cut Hardness</a>.</p>
+<p class="note-source">Related reading: <a href="https://lowrank.github.io/latent-seminar/OpenAI-Math/102-unique-games-approximation">Latent Seminar’s short overview</a>; <a href="https://mathcommunity.github.io/oai-math-revised/papers/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/">Current community revision</a>.</p>
+<div class="note-links"><a href="../assets/research-notes/Direct_MaxCut_Research_Note_v1.pdf">PDF</a><a href="https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/direct-maxcut">GitHub</a></div>
+  </div>
+<figure class="note-figure">
+    <img src="../assets/research-notes/direct-maxcut.svg" alt="A tree with a blue monomial traversal and an orange slice that intersect at exactly one node." width="512" height="199">
+    <figcaption>Complementary tree traversals: the blue monomial traversal meets the selected orange slice at exactly one node. From the MaxCut note.</figcaption>
+  </figure>
+  </div>
+</article><article class="research-note" id="unique-games" aria-labelledby="unique-games-title">
+  <p class="note-meta">Exposition and proof variants · Version 1.0</p>
+  <h2 id="unique-games-title"><a href="../assets/research-notes/UGC_Research_Note_v1.pdf">On the latent-noise proof of the Unique Games Conjecture</a></h2>
+  <div class="note-body">
+  <div class="note-text">
+  <p class="note-summary"><strong>Summary.</strong> OpenAI’s proof resolves the Unique Games Conjecture (UGC), a longstanding major open problem about the limits of approximation algorithms. Through earlier reductions, it also implies the optimal Max-Cut hardness result described above. This note explains their proof using specially chosen noise and offers small simplifications and clarifications.</p>
+  <p class="note-value"><strong>What this adds.</strong> Builds on Elboim’s earlier simplification, strengthens its estimate, and gives explicit numerical thresholds. It also makes clear what information each part of the proof may use. These are modest refinements of OpenAI’s original proof.</p>
+  <p class="note-source">Original source: OpenAI, <a href="https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf">The Unique Games Theorem</a>.</p>
+<p class="note-source">Related reading: <a href="https://doi.org/10.5281/zenodo.23265572">Elboim’s earlier short proof</a>; <a href="https://eccc.weizmann.ac.il/report/2026/353/">Moshkovitz’s conceptual exposition</a>; <a href="https://github.com/fortnow/AI-Papers">Claude’s account prepared for Lance Fortnow</a>.</p>
+<div class="note-links"><a href="../assets/research-notes/UGC_Research_Note_v1.pdf">PDF</a><a href="https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/ugc">GitHub</a></div>
+  </div>
+
+  </div>
+</article><article class="research-note" id="eth-recovery" aria-labelledby="eth-recovery-title">
+  <p class="note-meta">Exposition and proof variants · Version 1.0</p>
+  <h2 id="eth-recovery-title"><a href="../assets/research-notes/ETH_Research_Note_v1.pdf">On the spectral refutation of the Exponential Time Hypothesis</a></h2>
+  <div class="note-body">
+  <div class="note-text">
+  <p class="note-summary"><strong>Summary.</strong> A focused companion to OpenAI and Kintali’s spectral argument for the claimed ETH refutation. It explains how calculations on small groups of variables combine to count solutions exactly, alongside other recently published proof routes.</p>
+  <p class="note-value"><strong>What this adds.</strong> Combines two layers of calculation into one and explains how to keep the arithmetic exact. It makes the proof easier to check and the amount of work easier to account for. The overall speed guarantee is unchanged.</p>
+  <p class="note-source">Original sources: OpenAI, <a href="https://github.com/openai/math/tree/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026">The Exponential Time Hypothesis is False</a>; Shiva Kintali, <a href="https://shivakintali.github.io/papers/ETH.pdf">A simplified proof of ETH is false</a>.</p>
+<p class="note-source">Related reading: <a href="https://github.com/anthropics/formal-math/tree/main/eth">Anthropic’s separate proof</a>; <a href="https://hexagonmath.org/2610.00572v1">O’Donnell’s AI-generated exposition</a>; <a href="https://eccc.weizmann.ac.il/report/2026/347/">Mazor–Pass’s elementary proof</a>; <a href="https://arxiv.org/abs/2611.00517">Dias–Lima on constants and crossover sizes</a>.</p>
+<div class="note-links"><a href="../assets/research-notes/ETH_Research_Note_v1.pdf">PDF</a><a href="https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/eth">GitHub</a></div>
+  </div>
+
+  </div>
+</article></section>
+</div></main>
+<footer class="site-footer wrap">
+  <span>Stuart Hadfield</span>
+  <div class="footer-links"><a href="https://scholar.google.com/citations?user=0zILLFkAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0002-4607-3921">ORCID</a><a href="https://arxiv.org/a/hadfield_s_1">arXiv</a><a href="../research-notes/" aria-current="page">Research Notes</a><a href="../music/">Music</a></div>
+</footer>
+<!-- Existing Clicky tracker runs only on the public production hostname. -->
+</body>
+</html>

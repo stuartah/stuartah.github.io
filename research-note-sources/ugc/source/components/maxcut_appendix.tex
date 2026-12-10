@@ -1,0 +1,144 @@
+\section{Max-Cut composition and graph normalization}\label{app:maxcut}
+
+This consequence uses the established Khot--Kindler--Mossel--O'Donnell
+reduction \cite{kkmo}, whose analytic input is the Majority Is Stablest
+theorem of Mossel--O'Donnell--Oleszkiewicz \cite{moo}.
+These results are additional inputs to this section, not to
+Theorem~\ref{full:main}.
+For a graph with nonnegative rational edge weights, write
+$\operatorname{MC}(H)$ for its maximum cut weight. Test probabilities
+give weights summing to one; loops contribute zero and may be deleted
+without renormalizing.
+
+\begin{proposition}[The KKMO reduction]\label{mc:kkmo}
+Fix a rational $-1<\rho<0$ and an error $\zeta>0$. There is a
+$\gamma>0$, depending only on $\rho,\zeta$, with the following property.
+For every fixed source alphabet, a deterministic polynomial-time map
+sends a bipartite Unique Games instance $G$ to a rational weighted graph
+$H$ such that, with $c=(1-\rho)/2$ and $s=\arccos(\rho)/\pi$,
+\[
+ \operatorname{val}(G)\ge1-\eta
+    \ \Longrightarrow\ \operatorname{MC}(H)\ge c(1-2\eta),
+ \qquad
+ \operatorname{val}(G)\le\gamma
+    \ \Longrightarrow\ \operatorname{MC}(H)\le s+\zeta.
+\]
+The total weight, including possible loops, is one.
+\end{proposition}
+
+This is the quantitative reduction in \cite[Section~8]{kkmo}, before its
+final adjustment of $\rho$. It tests two noisy long-code bits and accepts
+when they differ. The soundness constant is independent of the source
+alphabet. For an irregular source graph, sample the left vertex with
+probability proportional to its degree and then sample each incident
+constraint independently. This makes each sampled constraint uniform.
+All averages and the influence-decoding argument in that section use
+this left-vertex measure; no regularization is needed. Rational $\rho$
+makes every test weight rational, and a fixed alphabet makes the
+long-code tables of constant size.
+
+We include the graph-model conversion to make the simple unweighted
+conclusion explicit. The construction is adapted from
+\cite[Appendix~B]{openai-maxcut}; an interval Fourier bound reduces its six
+field coordinates to two.
+
+\begin{lemma}[Removing weights]\label{mc:unweight}
+For every fixed $\tau>0$, a deterministic polynomial-time algorithm
+sends an $N$-vertex rational weighted graph $H$ of total weight at most
+one to a simple unweighted graph $J$ and an integer $Q>0$ satisfying
+\[
+ \left|\frac{\operatorname{MC}(J)}{Q}
+                  -\operatorname{MC}(H)\right|<\tau.
+\]
+\end{lemma}
+\begin{proof}
+Replacing $\tau$ by a smaller fixed positive rational if necessary,
+we may assume $\tau$ is rational.
+Delete loops and sum parallel weights. Put
+$A_0=\lceil\max\{2,N^2/\tau\}\rceil$ and
+$L=1+\lceil\log_2 A_0\rceil$. Bertrand's postulate supplies a prime
+$16A_0L<p<32A_0L$, found by trial division in polynomial time for fixed
+$\tau$. Replace each vertex by a cluster
+$\mathbb F_p^2$. For $u<v$, let $I_{uv}\subseteq\mathbb F_p$ consist
+of the first $\lfloor pw_{uv}\rfloor$ residues, and join cluster
+vertices $x,y$ exactly when $x\cdot y\in I_{uv}$. There is at most one
+edge per pair of vertices and there are no within-cluster edges.
+Set $Q=p^4$.
+
+For subsets $A,B$ of two clusters, the number of edges between them
+differs from $w_{uv}|A||B|$ by at most $p^3(H_m+1)$, where
+$m=(p-1)/2$ and $H_m=\sum_{j=1}^m1/j$.
+Indeed, for each nonzero additive character $\psi_h$ of $\mathbb F_p$,
+the matrix $M_h(x,y)=\psi_h(x\cdot y)$ satisfies
+$M_hM_h^*=p^2I$, by character orthogonality, and hence
+$\|M_h\|=p$. For $h\in\{1,\ldots,p-1\}$, the normalized interval
+coefficient $\beta_h=p^{-1}\sum_{t\in I_{uv}}e^{-2\pi iht/p}$ satisfies,
+by summing its geometric series,
+\[
+ |\beta_h|\le\frac1{p\sin(\pi h/p)}
+ \le\frac1{2\min(h,p-h)},\qquad
+ \sum_{h\ne0}|\beta_h|\le H_m.
+\]
+The second inequality uses $\sin(\pi x)\ge2x$ for $0\le x\le1/2$.
+Fourier inversion and Cauchy--Schwarz bound the nonconstant contribution
+on $A\times B$ by $pH_m\sqrt{|A||B|}\le p^3H_m$.
+Rounding $pw_{uv}$ contributes at most $|A||B|/p\le p^3$ more.
+
+A cut defines proportions $a_u$ of each cluster on one side. Its
+normalized size therefore differs by at most
+$N(N-1)(H_m+1)/p<\tau$ from
+\[
+ \sum_{u<v}w_{uv}\bigl(a_u(1-a_v)+(1-a_u)a_v\bigr).
+\]
+This expression is the expected weight of an independent random cut
+of $H$, and is at most $\operatorname{MC}(H)$. Conversely, placing
+each entire cluster according to an optimal cut of $H$ gives the
+opposite inequality, with the same error. To check the strict error bound,
+\[
+ H_m+1\le2+\log p
+ <2+5\log2+(L-1)\log2+\log L
+ \le2L+5<16L.
+\]
+Here $L\ge2$ and $\log L\le L-1$. The prime lower bound and
+$A_0\ge N^2/\tau$ now imply the claim. Enumeration takes polynomial
+time for fixed $\tau$, including exact computation of the rational
+rounding integers.
+\end{proof}
+
+\subsection{Proof of the hardness consequence}
+
+
+\begin{proof}[Proof of Corollary~\ref{mc:optimal}]
+By continuity choose a rational $\rho\in(-1,0)$ such that
+$\Delta=\alpha c-s>0$. Choose positive fixed rational
+$\eta,\zeta,\tau$ sufficiently small that
+\[
+ 2\alpha c\eta+\zeta+(1+\alpha)\tau<\Delta,
+ \qquad \eta<1/2.
+\]
+Obtain $\gamma$ from Proposition~\ref{mc:kkmo}, and apply
+Theorem~\ref{full:main} with completeness error $\eta$ and any
+positive soundness error below $\min\{\gamma,1/2\}$.
+Compose with Proposition~\ref{mc:kkmo} and Lemma~\ref{mc:unweight}.
+The resulting simple graph has normalized optimum at least
+$c(1-2\eta)-\tau$ in the satisfiable case and at most
+$s+\zeta+\tau$ in the unsatisfiable case. Our error choice gives
+\[
+ \alpha\bigl(c(1-2\eta)-\tau\bigr)>s+\zeta+\tau.
+\]
+Thus an $\alpha$-approximation, compared with a fixed rational
+threshold between these bounds, would distinguish the two cases.
+Every alphabet and error is fixed before the input formula, so the
+composition has polynomial running time.
+\end{proof}
+
+Goemans and Williamson's semidefinite-programming algorithm achieves
+the matching approximation threshold, up to arbitrarily small numerical
+error \cite{gw}.
+The UGC-to-Max-Cut implication and the threshold are due to KKMO;
+Theorem~\ref{full:main} supplies their Unique Games premise.
+OpenAI also gives a separate direct proof \cite{openai-maxcut}, beginning
+from affine 2-to-1 games. Its hidden zero-coordinate decoder shares the
+locality principle used here, but its Max-Cut theorem is not an input to
+the Unique Games proof. We assert no converse implication from optimal
+Max-Cut hardness to Unique Games hardness.

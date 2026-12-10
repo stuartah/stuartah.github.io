@@ -1,0 +1,150 @@
+\section{Finding labels in the row coefficients}
+\label{sec:tf-fourier}\label{sec:structure}
+\subsection{A common index at each gate}
+For a node $v$, define a set of leaves $P(v)$ recursively: at a leaf
+use that leaf, and at an internal node use the union of the two sets
+for its first child pair.  Adding $h$ to every row in $P(v)$ multiplies
+that subtree's output at $a$ by $(-1)^{h(a)}$.  Indeed, multiplying both
+children of one pair by this sign preserves every input bit $z_g$
+and multiplies the prefactor in \eqref{eq:tf-gate} by that sign.
+
+For a full row Fourier index $C=(q_i)_{i=1}^k$, write
+\[
+ \chi_C(R)=\prod_i\chi_{q_i}(R_i),\qquad
+ |C|=\#\{i:q_i\ne0\},\qquad q_v=\sum_{i\in P(v)}q_i.
+\]
+Let $q_{v,g,b}$ be the corresponding index at child $(g,b)$.  The
+Fourier coefficient at fixed tables is $\widehat f_C(F)$; smoothing
+multiplies it by $r^{|C|}$.
+
+\begin{lemma}[Gate symmetries]\label{lem:tf-symmetries}
+Every nonzero row Fourier coefficient of a function of the word
+satisfies, at every gate,
+\begin{equation}
+ q_{v,g,0}+q_{v,g,1}=q_v\qquad(g\in[s]).\label{eq:tf-common}
+\end{equation}
+Negating $F_v$ multiplies this coefficient by $(-1)^{q_v(1)}$.
+Replacing $F_v(u)$ by $F_v(u+z)$ multiplies it by
+$(-1)^{\sum_g z_gq_{v,g,1}(1)}$.
+These identities remain valid after row smoothing, row Fourier projections,
+and projection to any collection of total Fourier degrees in the
+entries of whole gate tables.
+If $\varphi$ is odd, every supported index moreover has
+$q_{\mathrm{root}}(1)=1$ and $|C|\ge d$.
+\end{lemma}
+\begin{proof}
+Shifting the generators of both children in pair $g$ has the same
+effect on the word as shifting $P(v)$.  Their characters on a
+nonzero Fourier coefficient must therefore agree for every $h\in H$,
+which proves \eqref{eq:tf-common}.  Negating $F_v$ has the same effect
+as adding the constant row $1$ on $P(v)$.  Translating its argument
+by $z$ has the same effect as adding $1$ on the second child's
+generator in precisely the pairs where $z_g=1$.  These row
+translations give the two stated multipliers.
+
+Row smoothing and row projections act separately on each row Fourier coefficient.
+On table entries, an argument translation permutes coordinates and
+table negation acts diagonally on their Fourier characters.  Both
+preserve total degree in whole gate tables, proving the commutation
+claims.  If $\varphi$ is odd, adding $1$ on $P(\mathrm{root})$ negates
+$f$; hence its supported row characters have
+$q_{\mathrm{root}}(1)=1$.  At a node with $q_v\ne0$, each of its $s$
+pairs has a nonzero child by \eqref{eq:tf-common}.  Induction forces
+at least $s^m=d$ nonzero leaf indices.
+\end{proof}
+
+\subsection{Keeping one whole index per pair}
+For extraction, we want each child pair to carry its common index in
+one child and zero in the other. Row smoothing makes the mass of the
+remaining indices small on a random slice.
+Call a row index \emph{unsplit at $v$} if each pair of child indices is
+$(q_v,0)$ or $(0,q_v)$.  In particular, when $q_v=0$ all child indices
+must be zero.  Let $S_v$ be the orthogonal row Fourier projection
+onto these indices.
+
+\begin{lemma}[The cost on a random slice]\label{lem:tf-projection}
+Suppose $|f|\le1$ in \eqref{eq:tf-word-function} and $\varphi$ is odd.
+Set $r=1-\mu/d$ with $0<\mu<1/2$. Then
+\begin{equation}
+ \E_D[\sum_{v\in D}\|(I-S_v)\bar f\|_{2,R,F}^2]
+ \le\frac{s r^{2d}}{2e m d(-\log r)}
+ \le\frac{s e^{-2\mu}}{2e m\mu}.
+ \label{eq:tf-projection-odd}
+\end{equation}
+The bounds also hold after averaging over any background parameter
+chosen independently of the random slice.
+\end{lemma}
+\begin{proof}
+Fix a supported index $C$.  Let $N_j$ count nonzero node indices at
+depth $j$, and let $B_j$ count nodes there where the index is split.
+A nonzero parent has at least $s$ nonzero children; if split, it has
+at least one extra.  A zero parent has no required nonzero children,
+but if split it has at least two.  Thus
+$B_j\le N_{j+1}-sN_j$.  Averaging slice membership and telescoping,
+\begin{equation}
+ \E_D[\sum_{v\in D}\mathbf1_{\{C\text{ split at }v\}}]
+ \le\frac1m\sum_{j=0}^{m-1}\frac{N_{j+1}-sN_j}{s^j}
+ =\frac{s}{m}\left(\frac{|C|}{d}-N_0\right).
+ \label{eq:tf-telescope}
+\end{equation}
+Parseval turns the desired projection loss into the average of this
+count, weighted by
+$r^{2|C|}\E_F[|\widehat f_C(F)|^2]$.
+Oddness gives $N_0=1$ and $x=|C|/d\ge1$ by
+Lemma~\ref{lem:tf-symmetries}. Parseval also gives
+$\sum_C\E_F[|\widehat f_C(F)|^2]\le1$.
+Put $\lambda=-2d\log r>0$.
+Retaining $-N_0$ in \eqref{eq:tf-telescope} and using
+$\max_{x\ge1}(x-1)e^{-\lambda x}=e^{-\lambda-1}/\lambda$
+gives the first bound in \eqref{eq:tf-projection-odd}.
+Since $\lambda\ge2\mu$, the function $e^{-\lambda}/\lambda$ is at
+most $e^{-2\mu}/(2\mu)$, giving the second bound.
+The argument is pointwise in the independent background parameter.
+\end{proof}
+
+\subsection{Leaving \texorpdfstring{$2s$}{2s} rows free}
+Fix a slice and a node $v\in D$. We leave $2s$ row shifts free, one
+for each child, and collect the other row information into a
+\emph{context} $\Gamma$. The sets $P(v_{g,b})$ are nonempty and disjoint.
+In each set choose a fixed representative leaf $i_{g,b}$ and put
+$L_{g,b}=R_{i_{g,b}}$. Record every other row in that set minus $L_{g,b}$,
+and record all rows outside the sets unchanged. These $k-2s$ recorded
+rows form $\Gamma$.
+
+\begin{lemma}[Free shift coordinates]\label{lem:tf-free-shifts}
+The map $R\mapsto(L,\Gamma)$ is a linear bijection
+$H^k\to H^{2s}\times H^{k-2s}$.  Hence the shifts $L_{g,b}$ are
+independent uniform rows after $\Gamma$ is fixed.  A full row index
+$C$ induces shift index $Q_{g,b}=q_{v,g,b}$.
+At every fixed $\Gamma$, $S_v$ is exactly the shift Fourier
+projection onto indices whose pair sums have a common value $q$
+and whose pairs are $(q,0)$ or $(0,q)$.
+The common-index identity and the two table-action identities of
+Lemma~\ref{lem:tf-symmetries} hold separately at this fixed context,
+also for the smoothed function.
+\end{lemma}
+\begin{proof}
+Recover a representative row as $L_{g,b}$ and every other row in its
+set by adding $L_{g,b}$ to the recorded difference; this proves
+bijectivity.  In a row character, the coefficient of $L_{g,b}$ is
+the sum of $q_i$ over that set, namely $q_{v,g,b}$.
+Group the full Fourier expansion by its shift index $Q$.  Membership
+in $S_v$ depends only on $Q$, so this grouping gives its action on
+every fixed choice of $\Gamma$.  All full indices in one group have the same
+pair sums and the same table-action multipliers, so grouping also
+preserves those identities.
+\end{proof}
+
+For $q\ne0$, an unsplit index is specified uniquely by
+$I\subseteq[s]$, the pairs placing $q$ in their second child; its
+character is
+\[
+ \prod_{g\notin I}\chi_q(L_{g,0})
+ \prod_{g\in I}\chi_q(L_{g,1}).
+\]
+On the part odd under negating $F_v$, the common index has $q(1)=1$,
+so it is a label and is nonzero.  Translating $F_v$ by $z$ acts on
+this character's coefficient by $(-1)^{\sum_{g\in I}z_g}$.
+Thus one subset $I$ describes both the selected rows and the gate's
+translation character.  This is the local representation needed
+for the hashing and label-extraction argument.

@@ -1,0 +1,230 @@
+% Symmetric mass decoder using the original affine-row coordinates.
+\section{Decoding by symmetric Fourier mass}
+\label{sec:hidden-decoding}\label{sec:decode}
+
+The extraction proposition supplies expected Fourier mass on the best
+right label after all but the $2s$ gate rows have been fixed. To turn
+that mass into a game strategy, both endpoints must choose labels using
+their own questions. They share a random context and choose a repeated
+coordinate on which that context is constant. At this coordinate the
+left endpoint can lift the context without knowing the constraint.
+The two endpoints then sample independently from their Fourier masses.
+
+Fix the cut tables and write $A=(\F^n)^T$ and $H=\Aff(A,\F)$. For a
+slice $D$ and a node $v\in D$, Lemma~\ref{lem:tf-free-shifts} gives
+\[
+ R\longleftrightarrow(L,\Gamma),\qquad
+ L=(L_{g,b})_{g\in[s],\,b\in\{0,1\}}\in H^{2s},\qquad
+ \Gamma\in H^c,\qquad c=k-2s.
+\]
+The coordinate change is linear, preserves the uniform row law, and
+commutes with affine pullback. Use the masses from
+\eqref{eq:mc-label-mass}. For a bounded function they sum to at most one.
+
+For an edge tuple $e$ ending at $y$, retain the functions $G_e$,
+$G_y=\E_{e\mid y}[G_e]$, and $\overline G_y=T_rG_y$ from
+Section~\ref{sec:test}. At fixed public data define
+\begin{align}
+ a_q(y,D,v,\Gamma,F_{\rm out})
+   &=\E_{e\mid y}\!\left[m_q(G_e;\Gamma,F_{\rm out})\right],
+ \label{eq:decode-raw-mass}\\
+ a_{\max}(y,D,v,\Gamma,F_{\rm out})&=\max_{q\in A}a_q(y,D,v,\Gamma,F_{\rm out}).
+ \label{eq:decode-raw-score}
+\end{align}
+The conditional average is part of the fixed game and cut family. It
+does not reveal the actual marked constraint. Moreover
+$0\le\sum_q a_q\le1$.
+
+\subsection{Remove smoothing before decoding}
+
+\begin{lemma}[Raw conditional score]
+\label{lem:decode-desmoothing}
+Under the original uniform context law,
+\begin{equation}
+ \E[a_{\max}(y,D,v,\Gamma,F_{\rm out})]\ge\beta,
+ \label{eq:decode-unplanted-score}
+\end{equation}
+where $\beta$ is the extraction score in
+\eqref{eq:mc-extract-constants}.
+\end{lemma}
+\begin{proof}
+Represent row resampling by independent additive increments $E_i$:
+$E_i=0$ with probability $r$, and otherwise $E_i$ is a uniform affine
+row. In the free-row and context coordinates write the increment as
+$(E_L,E_\Gamma)$. At fixed context, $m_q$ is the squared norm of the
+orthogonal Fourier projection onto indices with common pair sum $q$ in
+the Hilbert space of $(L,F_D)$. Free-row translations preserve this
+norm, and convexity gives
+\[
+ m_q(\overline G_y;\Gamma,F_{\rm out})
+ \le \E_E\!\left[a_q(y,D,v,\Gamma+E_\Gamma,F_{\rm out})\right].
+\]
+Taking the maximum over $q$, bounding the maximum of an average by the
+average of the maximum, and integrating the uniform context proves the
+claim from Proposition~\ref{prop:mc-extraction}. Translation by the
+possibly correlated increment $E_\Gamma$ preserves the uniform context
+law. No noise row is sampled by either endpoint strategy.
+\end{proof}
+
+\subsection{Restriction of common-pair mass}
+
+\begin{lemma}[Affine restriction of common-pair mass]
+\label{lem:decode-affine-restriction}
+Let $\rho:\widetilde A\to A$ be an affine surjection with two-element
+fibers, write $\iota=\rho^*$, and suppose that $\widetilde f$ has
+Fourier support on $2s$ shift indices satisfying
+\[
+ \widetilde Q_{g,0}+\widetilde Q_{g,1}
+ =\widetilde Q_{h,0}+\widetilde Q_{h,1}\qquad(g,h\in[s]).
+\]
+Set $f(L,F_D)=\widetilde f(\iota L,F_D)$. With contexts and outside
+tables fixed,
+\begin{equation}
+ m_q(f)\le2^{s+1}
+ \sum_{\substack{\widetilde q\in\widetilde A\\
+                  \rho(\widetilde q)=q}}
+      m_{\widetilde q}(\widetilde f)
+ \qquad(q\in A).
+ \label{eq:decode-affine-restriction}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The dual restriction $\iota^*$ has one-dimensional kernel
+$\{0,\lambda\}$. Choose one lift of a base index $Q$ with a common
+pair sum: lift the common sum first, then lift one member of each pair
+and obtain the other by subtraction. Every
+coordinatewise lift has the form
+$\widetilde Q_{g,b}=\widetilde Q^0_{g,b}+u_{g,b}\lambda$.
+Common pair sums require all $u_{g,0}+u_{g,1}$ to equal one common bit.
+There are exactly $2^{s+1}$ compatible choices. Fourier restriction
+adds their coefficients, so Cauchy--Schwarz gives the displayed factor.
+Summing over base indices and averaging over $F_D$ counts every
+compatible lift once. Its common pair sum $\widetilde q$ is a label:
+$\iota(1)=1$ implies $\widetilde q(1)=q(1)=1$, and
+$\rho(\widetilde q)=q$.
+\end{proof}
+
+The factor uses the common-pair support already forced by the gate.
+It improves the source's unrestricted $2^{2s}$ lift count
+\cite[Lemma 8.3]{openai} to $2^{s+1}$.
+
+\subsection{Choose a clean coordinate}
+
+Each context row has a constant coefficient and $T$ blocks of $n$
+linear coefficients. Coordinate $a$ is \emph{clean} when its linear
+block vanishes in every context row. For example, the row
+$\gamma(z)=\gamma_0+\sum_{a=1}^T u_a\cdot z_a$ does not depend on
+$z_{a^*}$ when $u_{a^*}=0$. At a clean coordinate this holds for all
+$c$ rows, so changing that coordinate's affine map leaves the context
+unchanged. Under uniform $\Gamma$, the clean
+events are independent across coordinates and each has probability
+\begin{equation}
+ p_0=2^{-nc}=2^{-n(k-2s)}.
+ \label{eq:decode-plant-probability}
+\end{equation}
+Constants are unrestricted.
+
+\begin{proposition}[Symmetric adaptive decoding]
+\label{prop:decode-value}
+The extraction score implies
+\begin{equation}
+ \val(G)\ge2^{-(s+1)}
+ \left[\beta^2-(1-p_0)^T\right].
+ \label{eq:decode-game-value}
+\end{equation}
+In particular, if
+\begin{equation}
+ (1-p_0)^T\le\beta^2/2,
+ \label{eq:decode-repeat-threshold}
+\end{equation}
+then $\val(G)\ge2^{-(s+1)}\beta^2/2$.
+\end{proposition}
+\begin{proof}
+Use shared randomness to sample $D,v,F_{\rm out}$ and a uniform context
+$\Gamma$ at their extraction laws. Choose the first clean coordinate
+$a^*$ if one exists; otherwise set $a^*=1$ and declare an abort. The
+mark depends only on public data sampled before the input edge.
+
+Given a random original input edge $e_0=(x_0,y_0)$, insert it at $a^*$
+and publicly sample independent original-game edges in the other
+$T-1$ positions. Conditional on the public data, the resulting tuple
+has exactly the product edge law. This remains true on abort seeds.
+
+On a nonabort seed the right endpoint forms its tuple $y$ and samples a
+full label $q\in A$ with probabilities
+$a_q(y,D,v,\Gamma,F_{\rm out})$, putting unused probability on one fixed
+label. It outputs the marked component. This distribution is computed
+from its endpoint, public data, and the fixed conditional edge law; it
+does not use the actual marked projection.
+
+The left endpoint replaces the marked factor of $A$ by $\F^{n+1}$:
+\[
+ \widetilde A=\prod_{a=1}^T A_a,
+ \quad A_a=\begin{cases}\F^{n+1},&a=a^*,\\\F^n,&a\ne a^*,\end{cases}
+ \quad B=(\F^{n+1})^T.
+\]
+Factor the tuple projection as
+$B\xrightarrow{\kappa}\widetilde A\xrightarrow{\rho}A$.
+The map $\kappa$ uses the identity at the mark and the public
+projections elsewhere, so the left endpoint knows it. The remaining
+map $\rho$ is the unknown marked constraint and is used only in the
+analysis.
+
+Because the marked linear block of every context row is zero,
+$\widetilde\Gamma=\rho^*\Gamma$ is known without knowing $\rho$:
+constants and unmarked coefficients are unchanged, while the marked
+linear blocks stay zero. The left endpoint forms
+\[
+ \widetilde G(\widetilde R,F)
+ =\sigma_x^{\rm od}
+   \bigl(W_{\widetilde A}(\widetilde R,F)\circ\kappa\bigr)
+\]
+and samples $\widetilde q\in\widetilde A$ with probabilities
+$m_{\widetilde q}(\widetilde G;\widetilde\Gamma,F_{\rm out})$, again
+putting unused probability on one fixed label. This uses only its own
+endpoint and public data.
+
+Gate symmetries force the common-pair support in
+Lemma~\ref{lem:decode-affine-restriction}, and word generation commutes
+with affine pullback. Thus, conditional on an edge tuple $e$, the left
+probability assigned to labels projecting to $q$ is at least
+\[
+ 2^{-(s+1)}m_q(G_e;\Gamma,F_{\rm out}).
+\]
+Use independent sampling coins for the two endpoints. In the success
+analysis, condition on $y$ and on the public tree, context, and table data
+sampled before the edge tuple, but not on the realized auxiliary edges.
+Average the input and auxiliary edges jointly under their product law.
+Their conditional law is exactly the law $e\mid y$ in
+\eqref{eq:decode-raw-mass}, so the match probability is at least
+\[
+ 2^{-(s+1)}\sum_{q\in A}a_q(y,D,v,\Gamma,F_{\rm out})^2.
+\]
+A full-label projection match satisfies the marked original constraint.
+The unused probability can only add successful outcomes.
+
+Since $\sum_q a_q\le1$, the collision score lies in $[0,1]$. Pointwise,
+$\sum_q a_q^2\ge a_{\max}^2$, and Jensen's inequality with
+Lemma~\ref{lem:decode-desmoothing} gives
+\[
+ \E\!\left[\sum_q a_q^2\right]
+ \ge\E[a_{\max}^2]\ge(\E[a_{\max}])^2\ge\beta^2.
+\]
+Removing abort seeds loses at most their probability
+$(1-p_0)^T$, proving \eqref{eq:decode-game-value}.
+
+Finally fix every shared random variable, including both sampling
+coins and the auxiliary edges. The fixed seed defines one label at
+every original endpoint, hence a deterministic labeling. Some seed
+attains the proved average.
+\end{proof}
+
+For $0<p_0<1$, the least integer satisfying
+\eqref{eq:decode-repeat-threshold} is
+\[
+ T_{\min}=\left\lceil
+       \frac{\log(2/\beta^2)}{-\log(1-p_0)}\right\rceil.
+\]
+A simpler sufficient choice is any integer
+$T\ge p_0^{-1}\log(2/\beta^2)$, since $1-p_0\le e^{-p_0}$.
+If $c=0$, every coordinate is clean and $T=1$ suffices.

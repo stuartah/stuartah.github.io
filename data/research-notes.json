@@ -1,0 +1,80 @@
+[
+  {
+    "id": "direct-maxcut",
+    "title": "On the proof of optimal hardness of approximation for MaxCut",
+    "kind": "Exposition and proof variants",
+    "summary": "OpenAI’s direct proof settles how well MaxCut can be efficiently approximated. Improving on the Goemans–Williamson algorithm’s worst-case guarantee of about 87.86% of the optimum is NP-hard. The proof is independent of the Unique Games Conjecture (UGC). This note explains the argument and simplifies a key step.",
+    "value": "Shortens the argument that recovers useful information from a very good cut. It spells out what information each part of the proof can use, making the reasoning easier to follow and check. The main result and construction are due to OpenAI.",
+    "source_title": "A Direct Proof of Optimal Max-Cut Hardness",
+    "source_author": "OpenAI",
+    "source_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf",
+    "figure": {
+      "path": "assets/research-notes/direct-maxcut.svg",
+      "alt": "A tree with a blue monomial traversal and an orange slice that intersect at exactly one node.",
+      "width": 512,
+      "height": 199,
+      "caption": "Complementary tree traversals: the blue monomial traversal meets the selected orange slice at exactly one node. From the MaxCut note."
+    },
+    "pdf_url": "../assets/research-notes/Direct_MaxCut_Research_Note_v1.pdf",
+    "source_zip_url": "../assets/research-notes/Direct_MaxCut_Research_Note_v1_Source.zip",
+    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/direct-maxcut",
+    "related_reading": [
+      {"title": "Latent Seminar’s short overview", "url": "https://lowrank.github.io/latent-seminar/OpenAI-Math/102-unique-games-approximation"},
+      {"title": "Current community revision", "url": "https://mathcommunity.github.io/oai-math-revised/papers/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/"}
+    ],
+    "version": "1.0",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "unique-games",
+    "title": "On the latent-noise proof of the Unique Games Conjecture",
+    "kind": "Exposition and proof variants",
+    "summary": "OpenAI’s proof resolves the Unique Games Conjecture (UGC), a longstanding major open problem about the limits of approximation algorithms. Through earlier reductions, it also implies the optimal Max-Cut hardness result described above. This note explains their proof using specially chosen noise and offers small simplifications and clarifications.",
+    "value": "Builds on Elboim’s earlier simplification, strengthens its estimate, and gives explicit numerical thresholds. It also makes clear what information each part of the proof may use. These are modest refinements of OpenAI’s original proof.",
+    "source_title": "The Unique Games Theorem",
+    "source_author": "OpenAI",
+    "source_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
+    "figure": null,
+    "pdf_url": "../assets/research-notes/UGC_Research_Note_v1.pdf",
+    "source_zip_url": "../assets/research-notes/UGC_Research_Note_v1_Source.zip",
+    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/ugc",
+    "related_reading": [
+      {"title": "Elboim’s earlier short proof", "url": "https://doi.org/10.5281/zenodo.23265572"},
+      {"title": "Moshkovitz’s conceptual exposition", "url": "https://eccc.weizmann.ac.il/report/2026/353/"},
+      {"title": "Claude’s account prepared for Lance Fortnow", "url": "https://github.com/fortnow/AI-Papers"}
+    ],
+    "version": "1.0",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "eth-recovery",
+    "title": "On the spectral refutation of the Exponential Time Hypothesis",
+    "kind": "Exposition and proof variants",
+    "version": "1.0",
+    "date": "2026-12-10",
+    "summary": "A focused companion to OpenAI and Kintali’s spectral argument for the claimed ETH refutation. It explains how calculations on small groups of variables combine to count solutions exactly, alongside other recently published proof routes.",
+    "value": "Combines two layers of calculation into one and explains how to keep the arithmetic exact. It makes the proof easier to check and the amount of work easier to account for. The overall speed guarantee is unchanged.",
+    "sources": [
+      {
+        "author": "OpenAI",
+        "title": "The Exponential Time Hypothesis is False",
+        "url": "https://github.com/openai/math/tree/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026"
+      },
+      {
+        "author": "Shiva Kintali",
+        "title": "A simplified proof of ETH is false",
+        "url": "https://shivakintali.github.io/papers/ETH.pdf"
+      }
+    ],
+    "figure": null,
+    "pdf_url": "../assets/research-notes/ETH_Research_Note_v1.pdf",
+    "source_zip_url": "../assets/research-notes/ETH_Research_Note_v1_Source.zip",
+    "github_url": "https://github.com/stuartah/stuartah.github.io/tree/main/research-note-sources/eth",
+    "related_reading": [
+      {"title": "Anthropic’s separate proof", "url": "https://github.com/anthropics/formal-math/tree/main/eth"},
+      {"title": "O’Donnell’s AI-generated exposition", "url": "https://hexagonmath.org/2610.00572v1"},
+      {"title": "Mazor–Pass’s elementary proof", "url": "https://eccc.weizmann.ac.il/report/2026/347/"},
+      {"title": "Dias–Lima on constants and crossover sizes", "url": "https://arxiv.org/abs/2611.00517"}
+    ]
+  }
+]
