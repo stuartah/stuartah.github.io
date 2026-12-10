@@ -21,6 +21,8 @@ sparsification. OpenAI's Lemma 3.3 and Eq. (3.14) are explicit points of
 comparison. The PDF carries an upstream attribution and license notice;
 the source manifest records the scripts and exact finite-check files.
 
+Contact: stuart.hadfield@columbia.edu.
+
 ## Build
 
 From the package root, with a standard LaTeX installation:

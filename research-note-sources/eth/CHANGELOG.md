@@ -5,6 +5,10 @@
 Initial living draft. Later substantive revisions may advance the version;
 small edits are recorded by date.
 
+### Contact information update (10 December 2026)
+
+- Added stuart.hadfield@columbia.edu beneath the first-page affiliation as a clickable contact address. Version 1.0 retained.
+
 ### Disclosure wording update (10 December 2026)
 
 - Removed the assistant nickname from the disclosure, retaining the OpenAI ChatGPT attribution and the remainder of the footnote.

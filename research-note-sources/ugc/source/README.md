@@ -30,6 +30,8 @@ This note was generated with OpenAI ChatGPT through highly interactive, author-d
 Author: Stuart Hadfield. Affiliation: USRA Research Institute for Advanced
 Computer Science. No funding acknowledgment is included.
 
+Contact: stuart.hadfield@columbia.edu.
+
 BUILD
 From the root of this source package, run:
 
