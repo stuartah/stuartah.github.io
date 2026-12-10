@@ -29,7 +29,7 @@
 - [x] Preserve editorial corrections and acceptance information during refreshes; validate stable IDs, duplicate handling, published status, acceptance, and the separate thesis category.
 - [ ] Replace “to appear” details with final proceedings/journal metadata when available.
 - [x] Manual arXiv refresh and deployment succeeded after public launch (GitHub Actions run 41357083905, November 1, 2026); the weekly schedule is enabled on main.
-- [x] Enabled a separate Sunday-morning ChatGPT Website Maintenance review of the public Scholar profile, with verified metadata changes applied to the repository and deployed after checks. First scheduled date November 8, 2026, around 08:00 New York time. Source-access limits are reported; primary publisher/DOI/arXiv verification protects curated metadata and selected works.
+- [x] Maintain the existing ChatGPT Website Maintenance review of the public Scholar profile, with verified metadata changes applied and deployed after checks. Owner refinement December 10 moves the review to Monday mornings around 08:00 New York time, first December 14, with an applicable owner update-and-approval email. Pending news items stay visible until a decision; primary-source checks and selected-work protections remain.
 
 ## Domains — owner plan, October 31, 2026
 
@@ -91,3 +91,5 @@ Version 1 is live at https://stuarthadfield.me/ as of November 1, 2026, with the
 - [x] Add the owner-supplied Fairview Pub facade image beside the live recording, with a light edit, full sign/facade framing, accessible alt text and a responsive layout.
 
 - [x] Replace the letterboxed Rosa thumbnail with a 1024 × 1024 cleaned-up derivative from the supplied screenshot; preserve original sources and document the restoration.
+
+- [x] December 10: publish the owner-approved MOPTA 2027 invited plenary, gradually changing unitaries PRA acceptance, and measurement-driven PRA final publication; retain IQO Tree and IEEE on the five-item homepage and all earlier milestones in the archive.

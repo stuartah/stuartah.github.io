@@ -295,25 +295,28 @@
   {
     "id": "2512.21046",
     "arxiv": "2512.21046",
-    "title": "Measurement-driven Quantum Approximate Optimization",
+    "title": "Measurement-driven quantum approximate optimization",
     "authors": [
       "Stollenwerk, Tobias",
       "Hadfield, Stuart"
     ],
     "year": 2026,
     "date": "2025-12-24",
-    "venue": "Physical Review A",
+    "venue": "Phys. Rev. A 114, 062430 (2026)",
     "topics": [
       "Optimization"
     ],
     "summary": "A measurement-driven approach to approximate optimization, connecting weak measurement with alternating-operator methods.",
     "doi": "10.1103/6ftg-93hc",
-    "journal_url": "https://journals.aps.org/pra/accepted/10.1103/6ftg-93hc",
+    "journal_url": "https://journals.aps.org/pra/abstract/10.1103/6ftg-93hc",
     "publication_type": "journal",
     "publication_status": "published",
-    "publication_stage": "accepted",
-    "metadata_source": "https://journals.aps.org/pra/accepted/10.1103/6ftg-93hc",
-    "metadata_checked": "2026-11-08"
+    "metadata_source": "https://journals.aps.org/pra/abstract/10.1103/6ftg-93hc",
+    "metadata_checked": "2026-12-10",
+    "publication_date": "2026-12-10",
+    "alternate_titles": [
+      "Measurement-driven Quantum Approximate Optimization"
+    ]
   },
   {
     "id": "2305.04455",

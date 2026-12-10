@@ -24,17 +24,22 @@ class PublicationImportTests(unittest.TestCase):
         self.assertEqual(publication_type({'venue': 'Physical Review A'}), 'journal')
         self.assertEqual(publication_type({'venue': 'Preprint'}), 'preprint')
 
-    def test_current_conference_and_acceptance_records_survive_refresh(self):
+    def test_current_conference_and_publication_records_survive_refresh(self):
         import json
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
         existing = json.loads((root / 'data/publications.json').read_text())
         overrides = json.loads((root / 'data/overrides.json').read_text())
-        imported = [{'id': ident, 'year': 2026, 'venue': 'Preprint', 'doi': ''} for ident in ('2606.28234', '2604.26047', '2512.21046')]
+        imported = [{'id': ident, 'year': 2026, 'venue': 'Preprint', 'doi': ''} for ident in ('2606.28234', '2604.26047', '2512.21046', '2305.04455')]
         result = {p['id']: p for p in merge_records(existing, imported, overrides)}
-        for ident in ('2606.28234', '2604.26047', '2512.21046'):
+        for ident in ('2606.28234', '2604.26047', '2512.21046', '2305.04455'):
             self.assertEqual(publication_status(result[ident]), 'published')
+        for ident in ('2606.28234', '2604.26047', '2305.04455'):
             self.assertIn('to appear', publication_venue(result[ident]))
+        self.assertNotIn('to appear', publication_venue(result['2512.21046']))
+        self.assertIn('114, 062430', publication_venue(result['2512.21046']))
+        self.assertEqual(result['2512.21046']['doi'], '10.1103/6ftg-93hc')
+        self.assertEqual(result['2512.21046']['date'], '2025-12-24')
         for ident in ('2606.28234', '2604.26047', '2204.01307', '2403.11514', 'pmes-2017-hard-soft-constraints'):
             self.assertEqual(publication_type(result[ident]), 'conference')
         self.assertIn('QPL 2022', result['2204.01307']['venue'])

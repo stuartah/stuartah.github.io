@@ -1,5 +1,69 @@
 [
   {
+    "id": "mopta-2027-invited-plenary",
+    "date": "2027-08-17",
+    "date_label": "Aug 2027",
+    "kind": "talk",
+    "segments": [
+      {
+        "text": "I will give an invited plenary talk at "
+      },
+      {
+        "text": "MOPTA 2027",
+        "url": "https://coral.ise.lehigh.edu/mopta2027/"
+      },
+      {
+        "text": " at Lehigh University in Bethlehem, Pennsylvania, August 17–18."
+      }
+    ],
+    "sources": [
+      "https://coral.ise.lehigh.edu/mopta2027/"
+    ],
+    "checked": "2026-12-10",
+    "date_note": "Conference dates August 17–18, 2027; the specific presentation day and talk title are not yet announced.",
+    "author_confirmation": "Owner approved posting on 2026-12-10 and explicitly requested invited plenary wording."
+  },
+  {
+    "id": "measurement-driven-pra-publication",
+    "date": "2026-12-10",
+    "date_label": "Dec 2026",
+    "kind": "publication",
+    "segments": [
+      {
+        "text": "Measurement-driven quantum approximate optimization",
+        "url": "https://journals.aps.org/pra/abstract/10.1103/6ftg-93hc"
+      },
+      {
+        "text": " published in Physical Review A 114, 062430."
+      }
+    ],
+    "sources": [
+      "https://journals.aps.org/pra/abstract/10.1103/6ftg-93hc"
+    ],
+    "checked": "2026-12-10",
+    "author_confirmation": "Owner approved posting on 2026-12-10 with wording consistent with existing paper notices."
+  },
+  {
+    "id": "gradually-changing-unitaries-pra-acceptance",
+    "date": "2026-11-05",
+    "date_label": "Nov 2026",
+    "kind": "publication",
+    "segments": [
+      {
+        "text": "Quantum alternating operator ansatz beyond low depth with gradually changing unitaries",
+        "url": "https://journals.aps.org/pra/accepted/10.1103/ydpy-by46"
+      },
+      {
+        "text": " accepted in Physical Review A."
+      }
+    ],
+    "sources": [
+      "https://journals.aps.org/pra/accepted/10.1103/ydpy-by46"
+    ],
+    "checked": "2026-12-10",
+    "author_confirmation": "Owner approved posting on 2026-12-10 with wording consistent with existing paper notices."
+  },
+  {
     "id": "tree-iqo-preprint",
     "date": "2026-11",
     "date_label": "Nov 2026",
@@ -20,7 +84,9 @@
       "https://arxiv.org/abs/2611.00678"
     ],
     "checked": "2026-11-04",
-    "date_note": "Month of the public arXiv announcement/identifier; v1 was submitted on 2026-10-31."
+    "date_note": "Month of the public arXiv announcement/identifier; v1 was submitted on 2026-10-31.",
+    "pinned": true,
+    "pin_note": "Owner requested homepage retention on 2026-12-10."
   },
   {
     "id": "pushforwards-preprint",
