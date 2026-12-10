@@ -112,25 +112,6 @@
     "date_note": "Month of the public arXiv announcement/identifier; v1 was submitted on 2026-10-31."
   },
   {
-    "id": "measurement-driven-pra-acceptance",
-    "date": "2026-10-22",
-    "date_label": "Oct 2026",
-    "segments": [
-      {
-        "text": "Measurement-driven quantum approximate optimization",
-        "url": "https://journals.aps.org/pra/accepted/10.1103/6ftg-93hc"
-      },
-      {
-        "text": " accepted in Physical Review A."
-      }
-    ],
-    "sources": [
-      "https://journals.aps.org/pra/accepted/10.1103/6ftg-93hc"
-    ],
-    "checked": "2026-11-02",
-    "kind": "publication"
-  },
-  {
     "id": "quantum-approximation-complexity-preprint",
     "date": "2026-10-07",
     "date_label": "Oct 2026",
