@@ -24,6 +24,29 @@
     "author_confirmation": "Owner approved posting on 2026-12-10 and explicitly requested invited plenary wording."
   },
   {
+    "id": "research-notes-launch",
+    "date": "2026-12-14",
+    "date_label": "Dec 2026",
+    "kind": "research-notes",
+    "segments": [
+      {
+        "text": "Three new "
+      },
+      {
+        "text": "research notes",
+        "url": "https://stuarthadfield.me/research-notes/"
+      },
+      {
+        "text": " on optimal MaxCut hardness, the Unique Games Conjecture, and the Exponential Time Hypothesis, offering expositions, proof simplifications, and clarifications."
+      }
+    ],
+    "sources": [
+      "https://stuarthadfield.me/research-notes/"
+    ],
+    "checked": "2026-12-14",
+    "author_confirmation": "Owner requested a news announcement on 2026-12-14."
+  },
+  {
     "id": "measurement-driven-pra-publication",
     "date": "2026-12-10",
     "date_label": "Dec 2026",
