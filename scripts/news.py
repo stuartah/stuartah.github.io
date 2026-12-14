@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from html import escape
 
 HOMEPAGE_LIMIT = 5
-KINDS = ('talk', 'publication', 'preprint', 'award')
+KINDS = ('talk', 'publication', 'preprint', 'award', 'research-notes')
 BALANCED_KINDS = ('talk', 'publication', 'preprint')
 
 
