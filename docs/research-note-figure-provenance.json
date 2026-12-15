@@ -1,6 +1,6 @@
 {
   "direct-maxcut": {
-    "source_note": "Direct_MaxCut_Research_Note_v1.pdf",
+    "source_note": "Direct_MaxCut_Research_Note.pdf",
     "source_figure": "fig/tree_traversal.pdf",
     "source_figure_sha256": "c2c01c23383c843117a39adae02f596642c00159d7db4b7bb6cefd78c703323c",
     "website_asset": "assets/research-notes/direct-maxcut.svg",
