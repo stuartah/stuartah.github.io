@@ -2,6 +2,7 @@
 """Generate Stuart Hadfield's static GitHub Pages site."""
 from datetime import date
 from html import escape as e
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -94,6 +95,9 @@ def shell(page, title, description, body, collection=None):
     active = ' aria-current="page"' if page == 'publications' else ''
     news_active = ' aria-current="page"' if page == 'news' else ''
     music_active = ' aria-current="page"' if page == 'music' else ''
+    css_query = ''
+    if page == 'research-notes':
+        css_query = '?v=' + hashlib.sha256((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:12]
     notes_active = ' aria-current="page"' if page == 'research-notes' else ''
     structured = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!doctype html>
@@ -108,7 +112,7 @@ def shell(page, title, description, body, collection=None):
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}assets/site.css">
+  <link rel="stylesheet" href="{prefix}assets/site.css{css_query}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{e(title, quote=True)}">
   <meta property="og:description" content="{e(description, quote=True)}">
