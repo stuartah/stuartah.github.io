@@ -240,6 +240,11 @@ def research_notes():
     <img src="../{e(figure['path'], quote=True)}" alt="{e(figure['alt'], quote=True)}" width="{int(figure['width'])}" height="{int(figure['height'])}">
     <figcaption>{e(figure['caption'])}</figcaption>
   </figure>'''
+        value_html = e(note['value'])
+        if link := note.get('value_link'):
+            label = e(link['label'])
+            assert value_html.count(label) == 1
+            value_html = value_html.replace(label, f'<a href="{e(link["url"], quote=True)}">{label}</a>')
         layout_class = ' has-figure' if figure_html else ''
         entries.append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
   <p class="note-meta">{metadata_html}</p>
@@ -247,7 +252,7 @@ def research_notes():
   <div class="note-body">
   <div class="note-text">
   <p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
-  <p class="note-value"><strong>What this adds.</strong> {e(note['value'])}</p>
+  <p class="note-value"><strong>What this adds.</strong> {value_html}</p>
   <p class="note-source">{source_label}: {source_html}.</p>
 {related_html}
   </div>
@@ -261,13 +266,13 @@ def research_notes():
     body = '''<div class="wrap notes-page">
   <section class="page-intro notes-intro" aria-labelledby="notes-title">
     <h1 id="notes-title">Research Notes</h1>
-    <p>Expositions, proof simplifications, and occasional small extensions of existing work.</p>
+    <p>These notes explain recent results in computational complexity, simplify parts of the proofs and develop quantitative refinements. They are unrefereed and were prepared with AI assistance.</p>
     <p>My original research papers and preprints are listed under <a href="../publications/">Publications</a>.</p>
   </section>
   <section class="notes-list" aria-label="Research notes">''' + ''.join(entries) + '''</section>
 </div>'''
     return shell('research-notes', 'Research Notes | Stuart Hadfield',
-                 'Expository research notes by Stuart Hadfield: proof simplifications, clarifications, and modest extensions of existing work, with original sources credited.',
+                 'Research notes by Stuart Hadfield on MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
                  body, collection)
 
 

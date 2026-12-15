@@ -34,7 +34,7 @@
 
 .note-links{align-items:baseline}
 .note-links details{display:contents}
-.note-links summary{margin-left:auto;list-style:none;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:4px 0 4px 8px}
+.note-links summary{margin-left:auto;list-style:none;font-size:12px;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:4px 0 4px 8px}
 .note-links summary::-webkit-details-marker{display:none}
 .note-links summary::after{content:' +'}
 .note-links details[open] summary::after{content:' −'}
