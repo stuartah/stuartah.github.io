@@ -18,13 +18,13 @@ Generated HTML is committed so it can also be served directly. `dist/` contains 
 
 ## Research Notes
 
-`/research-notes/` lists expositions, proof simplifications and modest extensions of existing work. The three initial notes are version 1.0. Their PDFs and matching source archives are served from `assets/research-notes/`. The [dedicated research-notes repository](https://github.com/stuartah/research-notes) maintains the PDFs, LaTeX sources, checking scripts and per-note landing pages. Each website GitHub link opens the corresponding note page there. The old folders under `research-note-sources/` contain forwarding links. Build instructions, attribution and upstream notices accompany each note.
+`/research-notes/` lists expositions, proof simplifications and modest extensions of existing work. The current version of each note is recorded in `data/research-notes.json`. Their PDFs and matching source archives are served from `assets/research-notes/`. The [dedicated research-notes repository](https://github.com/stuartah/research-notes) maintains the PDFs, LaTeX sources, checking scripts and per-note landing pages. Each website GitHub link opens the corresponding note page there. The old folders under `research-note-sources/` contain forwarding links. Build instructions, attribution and upstream notices accompany each note.
 
 Edit `data/research-notes.json` for titles, versions, summaries, plain-language additions, source attribution and related reading. The page displays PDF and GitHub links. Only MaxCut has a figure. Its vector artwork is 400 pixels wide on the right, with a 20-pixel gap and a 20-pixel top margin. On narrow screens it stacks below the prose. The original figure checksum is recorded in `docs/research-note-figure-provenance.json`.
 
 The page retains a short introduction and a separate Publications paragraph. AI-generation, unrefereed-status and upstream verification disclosures remain in each PDF. Upstream license and attribution notices are embedded in the PDFs and included in the source folders and archives. No additional license grant is made for the added material. Research notes are kept separate from the publication bibliography, homepage selected papers and news feed. The shared builder, sitemap and deployment bundle preserve the page and navigation during scheduled publication refreshes.
 
-These notes were approved for initial public posting on 10 December 2026. Keep version 1.0 for this release. Make later version increments sparingly for substantive revisions, and record small corrections by date in each changelog.
+These notes were approved for initial public posting on 10 December 2026. Make later version increments sparingly for substantive revisions, and record small corrections by date in each changelog.
 
 ## Publications
 
