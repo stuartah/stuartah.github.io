@@ -31,3 +31,12 @@
 
 .has-album-poster{row-gap:24px}.has-album-poster .album-copy{grid-column:2;grid-row:1 / 3}.album-poster{display:block;grid-column:1;grid-row:2;width:100%;max-width:280px;text-decoration:none}.album-poster img{width:200px;max-width:100%;height:auto;margin-inline:auto}.album-poster>span{display:block;margin-top:7px;color:var(--muted);font-size:12px;text-align:center}.album-poster:hover>span{text-decoration:underline}
 @media(max-width:640px){.has-album-poster .album-copy,.album-poster{grid-column:1;grid-row:auto}}
+
+.note-links{align-items:baseline}
+.note-links details{display:contents}
+.note-links summary{margin-left:auto;list-style:none;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:4px 0 4px 8px}
+.note-links summary::-webkit-details-marker{display:none}
+.note-links summary::after{content:' +'}
+.note-links details[open] summary::after{content:' −'}
+.note-links details>div{flex-basis:100%;min-width:0;background:var(--soft);padding:14px 16px;font-size:14px;line-height:1.6}
+.note-links details p{margin:0 0 12px}

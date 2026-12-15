@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate Stuart Hadfield's static GitHub Pages site."""
+from datetime import date
 from html import escape as e
 import json
 from pathlib import Path
@@ -178,6 +179,29 @@ def news_archive():
     return shell('news', 'News | Stuart Hadfield', 'News from Stuart Hadfield: papers, publications, and talks.', body, collection)
 
 
+def note_citation(note):
+    published = date.fromisoformat(note['date'])
+    title, version = note['title'], note['version']
+    url = f"{ORIGIN}/research-notes/#{note['id']}"
+    key = 'Hadfield' + str(published.year) + note['id'].title().replace('-', '')
+    bib = (f'@misc{{{key},\n'
+           f'  author = {{Hadfield, Stuart}},\n'
+           f'  title = {{{{{title}}}}},\n'
+           f'  year = {{{published.year}}},\n'
+           f'  month = {published.strftime("%b").lower()},\n'
+           f'  note = {{Research note, version {version}}},\n'
+           f'  url = {{{url}}}\n'
+           '}')
+    return f"""<details class="citation">
+    <summary aria-label="Cite {e(title)}">Cite</summary>
+    <div>
+      <p>S. Hadfield, <em>{e(title)}</em>, Research Note, version {e(version)} (<time datetime="{published}">{published.day} {published:%B %Y}</time>).</p>
+      <pre><code>{e(bib)}</code></pre>
+      <button class="copy-citation" type="button" aria-live="polite">Copy BibTeX</button>
+    </div>
+  </details>"""
+
+
 def research_notes():
     entries = []
     collection = []
@@ -191,6 +215,7 @@ def research_notes():
         for label, key in [('PDF', 'pdf_url'), ('GitHub', 'github_url')]:
             if note.get(key):
                 resources.append(f'<a href="{e(note[key], quote=True)}">{label}</a>')
+        resources.append(note_citation(note))
         resources_html = '<div class="note-links">' + ''.join(resources) + '</div>' if resources else ''
         metadata = [note['kind']]
         if note.get('version'):
@@ -221,10 +246,10 @@ def research_notes():
   <p class="note-value"><strong>What this adds.</strong> {e(note['value'])}</p>
   <p class="note-source">{source_label}: {source_html}.</p>
 {related_html}
-{resources_html}
   </div>
 {figure_html}
   </div>
+  {resources_html}
 </article>''')
         collection.append({'@type': 'ListItem', 'position': position,
                            'url': ORIGIN + '/research-notes/#' + note['id'],
