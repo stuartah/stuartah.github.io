@@ -1,6 +1,7 @@
 [
   {
     "id": "direct-maxcut",
+    "hexagon_url": "https://hexagonmath.org/2612.03595v1",
     "title": "On the proof of optimal hardness of approximation for MaxCut",
     "kind": "Exposition and proof variants",
     "summary": "The Goemans–Williamson algorithm achieves a guaranteed approximation ratio of about 0.87857 in expectation. OpenAI’s direct proof shows that improving this worst-case ratio by any fixed amount is NP-hard. The argument is independent of OpenAI’s proof of the Unique Games Conjecture.",

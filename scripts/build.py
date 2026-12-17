@@ -186,20 +186,24 @@ def news_archive():
 def note_citation(note):
     published = date.fromisoformat(note['date'])
     title, version = note['title'], note['version']
-    url = f"{ORIGIN}/research-notes/#{note['id']}"
+    archive = note.get('hexagon_url')
+    reference = 'Hexagon ' + archive.rsplit('/', 1)[-1] if archive else ''
+    suffix = f', {reference}' if reference else ''
+    link = f', <a href="{e(archive, quote=True)}">{e(reference)}</a>' if archive else ''
+    url = archive or f"{ORIGIN}/research-notes/#{note['id']}"
     key = 'Hadfield' + str(published.year) + note['id'].title().replace('-', '')
     bib = (f'@misc{{{key},\n'
            f'  author = {{Hadfield, Stuart}},\n'
            f'  title = {{{{{title}}}}},\n'
            f'  year = {{{published.year}}},\n'
            f'  month = {published.strftime("%b").lower()},\n'
-           f'  note = {{Research note, version {version}}},\n'
+           f'  note = {{Research note, version {version}{suffix}}},\n'
            f'  url = {{{url}}}\n'
            '}')
     return f"""<details class="citation">
     <summary aria-label="Cite {e(title)}">Cite</summary>
     <div>
-      <p>S. Hadfield, <em>{e(title)}</em>, Research Note, version {e(version)} (<time datetime="{published}">{published.day} {published:%B %Y}</time>).</p>
+      <p>S. Hadfield, <em>{e(title)}</em>, Research Note, version {e(version)} (<time datetime="{published}">{published.day} {published:%B %Y}</time>){link}.</p>
       <pre><code>{e(bib)}</code></pre>
       <button class="copy-citation" type="button" aria-live="polite">Copy BibTeX</button>
     </div>
@@ -216,7 +220,7 @@ def research_notes():
         if destination:
             title = f'<a href="{e(destination, quote=True)}">{title}</a>'
         resources = []
-        for label, key in [('PDF', 'pdf_url'), ('GitHub', 'github_url')]:
+        for label, key in [('PDF', 'pdf_url'), ('Hexagon', 'hexagon_url'), ('GitHub', 'github_url')]:
             if note.get(key):
                 resources.append(f'<a href="{e(note[key], quote=True)}">{label}</a>')
         resources.append(note_citation(note))
