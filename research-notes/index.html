@@ -78,7 +78,7 @@
   <div class="note-body">
   <div class="note-text">
   <p class="note-summary"><strong>Summary.</strong> OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof.</p>
-  <p class="note-value"><strong>What this adds.</strong> Building on Elboim’s decoding argument, the note explains what each endpoint can infer from its own message. It strengthens <a href="https://github.com/acprk/openai-math-remarks/blob/main/remarks/R17-latent-gadget-threshold/README.md">an earlier bound on noise detection</a>, avoiding the need to repeat the final game and giving an explicit bound on the number of bits per label.</p>
+  <p class="note-value"><strong>What this adds.</strong> Building on Elboim’s decoding argument and the noise analysis in <a href="https://github.com/acprk/openai-math-remarks/blob/main/remarks/R17-latent-gadget-threshold/README.md">remark R17</a>, the note shows how to detect the noise with probability arbitrarily close to one. This lets the reduction avoid repeating the final game and gives an explicit bound on the number of bits per label.</p>
   <p class="note-source">Original source: OpenAI, <a href="https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf">The Unique Games Theorem</a>.</p>
 <p class="note-source">Related reading: <a href="https://doi.org/10.5281/zenodo.23265572">Elboim’s earlier short proof</a>; <a href="https://eccc.weizmann.ac.il/report/2026/353/">Moshkovitz’s conceptual exposition</a>; <a href="https://github.com/fortnow/AI-Papers">Claude’s account prepared for Lance Fortnow</a>.</p>
   </div>
@@ -87,7 +87,7 @@
   <div class="note-links"><a href="../assets/research-notes/UGC_Research_Note.pdf">PDF</a><a href="https://github.com/stuartah/research-notes/tree/main/ugc">GitHub</a><details class="citation">
     <summary aria-label="Cite On the latent-noise proof of the Unique Games Conjecture">Cite</summary>
     <div>
-      <p>S. Hadfield, <em>On the latent-noise proof of the Unique Games Conjecture</em>, Research Note, version 1.1 (<time datetime="2026-12-15">15 December 2026</time>).</p>
+      <p>S. Hadfield, <em>On the latent-noise proof of the Unique Games Conjecture</em>, Research Note, version 1.1 (<time datetime="2026-12-17">17 December 2026</time>).</p>
       <pre><code>@misc{Hadfield2026UniqueGames,
   author = {Hadfield, Stuart},
   title = {{On the latent-noise proof of the Unique Games Conjecture}},

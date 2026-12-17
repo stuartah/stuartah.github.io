@@ -36,7 +36,7 @@
     "title": "On the latent-noise proof of the Unique Games Conjecture",
     "kind": "Exposition and proof variants",
     "summary": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof.",
-    "value": "Building on Elboim’s decoding argument, the note explains what each endpoint can infer from its own message. It strengthens an earlier bound on noise detection, avoiding the need to repeat the final game and giving an explicit bound on the number of bits per label.",
+    "value": "Building on Elboim’s decoding argument and the noise analysis in remark R17, the note shows how to detect the noise with probability arbitrarily close to one. This lets the reduction avoid repeating the final game and gives an explicit bound on the number of bits per label.",
     "source_title": "The Unique Games Theorem",
     "source_author": "OpenAI",
     "source_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
@@ -59,10 +59,10 @@
       }
     ],
     "version": "1.1",
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "value_link": {
       "url": "https://github.com/acprk/openai-math-remarks/blob/main/remarks/R17-latent-gadget-threshold/README.md",
-      "label": "an earlier bound on noise detection"
+      "label": "remark R17"
     }
   },
   {
