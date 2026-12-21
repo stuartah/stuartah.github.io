@@ -71,9 +71,9 @@
     "title": "On the spectral refutation of the Exponential Time Hypothesis",
     "kind": "Exposition and proof variants",
     "version": "1.1",
-    "date": "2026-12-17",
+    "date": "2026-12-21",
     "summary": "This note explains and refines the spectral argument underlying OpenAI’s refutation of the Exponential Time Hypothesis (ETH). Following Kintali, it explains how counting satisfying assignments of sparse formulas suffices to decide general 3-SAT.",
-    "value": "By grouping clauses with their variables, the note reduces the information needed from other groups. This improves the running-time bound for spectral interpolation on sparse formulas. The note gives a matching lower bound for its interval construction in a restricted model of polynomial recovery. OpenAI’s separate tensor-contraction algorithm remains asymptotically faster.",
+    "value": "By grouping clauses with their variables, the note reduces the information needed from other groups. This improves the running-time bound for spectral interpolation on sparse formulas. The note gives a matching lower bound on interpolation cost for its padded intervals and cuts in a restricted model of shared linear queries over the rationals. OpenAI’s separate tensor-contraction algorithm remains asymptotically faster.",
     "sources": [
       {
         "author": "OpenAI",
