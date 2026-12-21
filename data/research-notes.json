@@ -34,6 +34,7 @@
   },
   {
     "id": "unique-games",
+    "hexagon_url": "https://hexagonmath.org/2612.05593v1",
     "title": "On the latent-noise proof of the Unique Games Conjecture",
     "kind": "Exposition and proof variants",
     "summary": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof.",
