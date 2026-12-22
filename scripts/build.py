@@ -244,6 +244,9 @@ def research_notes():
     <img src="../{e(figure['path'], quote=True)}" alt="{e(figure['alt'], quote=True)}" width="{int(figure['width'])}" height="{int(figure['height'])}">
     <figcaption>{e(figure['caption'])}</figcaption>
   </figure>'''
+        status_html = ''
+        if status := note.get('status'):
+            status_html = f'\n  <p class="note-value"><strong>{e(status["label"])}</strong> {e(status["text"])}</p>'
         value_html = e(note['value'])
         if link := note.get('value_link'):
             label = e(link['label'])
@@ -256,7 +259,7 @@ def research_notes():
   <div class="note-body">
   <div class="note-text">
   <p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
-  <p class="note-value"><strong>What this adds.</strong> {value_html}</p>
+  <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}
   <p class="note-source">{source_label}: {source_html}.</p>
 {related_html}
   </div>

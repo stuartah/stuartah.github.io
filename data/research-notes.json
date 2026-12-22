@@ -69,6 +69,7 @@
   },
   {
     "id": "eth-recovery",
+    "status": {"label": "December 2026 update.", "text": "Recent restrictions on OpenAI’s models have prevented continuation of the AI-assisted research workflow used to develop this note. Ironically, the result these models can no longer assist in refining is OpenAI’s own."},
     "title": "On the spectral refutation of the Exponential Time Hypothesis",
     "kind": "Exposition and proof variants",
     "version": "1.1",
