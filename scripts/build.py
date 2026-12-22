@@ -246,7 +246,7 @@ def research_notes():
   </figure>'''
         status_html = ''
         if status := note.get('status'):
-            status_html = f'\n  <p class="note-value" style="font-size:15px"><strong style="text-decoration:underline;text-underline-offset:3px">{e(status["label"])}</strong> {e(status["text"])}</p>'
+            status_html = f'\n  <p class="note-value" style="font-size:15px"><strong style="color:#365f64;text-decoration:underline;text-underline-offset:3px">{e(status["label"])}</strong> {e(status["text"])}</p>'
         value_html = e(note['value'])
         if link := note.get('value_link'):
             label = e(link['label'])
