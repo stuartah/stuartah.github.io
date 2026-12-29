@@ -211,10 +211,7 @@ def note_citation(note):
 
 
 def research_notes():
-    groups = {
-        'Original results': ('original-results', []),
-        'Exposition and proof variants': ('exposition', []),
-    }
+    entries = []
     collection = []
     for position, note in enumerate(RESEARCH_NOTES, 1):
         ident = e(note['id'], quote=True)
@@ -263,7 +260,11 @@ def research_notes():
             description_html = f'''<p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
   <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
         layout_class = ' has-figure' if figure_html else ''
-        groups[kind][1].append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
+        metadata = e(kind)
+        if note.get('version'):
+            metadata += ' · Version ' + e(note['version'])
+        entries.append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
+  <p class="note-meta">{metadata}</p>
   <h2 id="{ident}-title">{title}</h2>
   <div class="note-body">
   <div class="note-text">
@@ -278,19 +279,13 @@ def research_notes():
         collection.append({'@type': 'ListItem', 'position': position,
                            'url': ORIGIN + '/research-notes/#' + note['id'],
                            'name': note['title'], 'description': (note['summary'] + ' ' + note['value'] if original else note['summary'])})
-    sections = []
-    for label, (anchor, entries) in groups.items():
-        if entries:
-            sections.append(f'<section class="notes-group" aria-labelledby="{anchor}">'
-                            f'<p class="notes-heading" id="{anchor}">{e(label)}</p>'
-                            f'<div class="notes-list">{"".join(entries)}</div></section>')
     body = f'''<div class="wrap notes-page">
   <section class="page-intro notes-intro" aria-labelledby="notes-title">
     <h1 id="notes-title">Research Notes</h1>
     <p>These notes present new results, simplify proofs and sharpen bounds in combinatorics and computational complexity. They are unrefereed and were prepared with AI assistance.</p>
     <p>My original research papers and preprints are listed under <a href="https://stuarthadfield.me/publications/">Publications</a>.</p>
   </section>
-  {"".join(sections)}
+  <div class="notes-list">{"".join(entries)}</div>
 </div>'''
     return shell('research-notes', 'Research Notes | Stuart Hadfield',
                  'Research notes by Stuart Hadfield on combinatorics and computational complexity, including Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
