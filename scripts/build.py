@@ -211,7 +211,10 @@ def note_citation(note):
 
 
 def research_notes():
-    entries = []
+    groups = {
+        'Original results': ('original-results', []),
+        'Exposition and proof variants': ('exposition', []),
+    }
     collection = []
     for position, note in enumerate(RESEARCH_NOTES, 1):
         ident = e(note['id'], quote=True)
@@ -225,13 +228,19 @@ def research_notes():
                 resources.append(f'<a href="{e(note[key], quote=True)}">{label}</a>')
         resources.append(note_citation(note))
         resources_html = '<div class="note-links">' + ''.join(resources) + '</div>' if resources else ''
-        metadata = [note['kind']]
+        kind = note['kind']
+        original = kind == 'Original results'
+        metadata = [note.get('topic', kind)]
         if note.get('version'):
             metadata.append('Version ' + note['version'])
         metadata_html = ' · '.join(e(part) for part in metadata)
         sources = note.get('sources') or [{'author': note['source_author'], 'title': note['source_title'], 'url': note['source_url']}]
-        source_html = '; '.join(f'{e(source["author"])}, <a href="{e(source["url"], quote=True)}">{e(source["title"])}</a>' for source in sources)
-        source_label = 'Original sources' if len(sources) > 1 else 'Original source'
+        if original:
+            source_label = 'Background'
+            source_html = ' · '.join(f'<a href="{e(item["url"], quote=True)}">{e(item["title"])}</a>' for item in sources)
+        else:
+            source_html = '; '.join(f'{e(source["author"])}, <a href="{e(source["url"], quote=True)}">{e(source["title"])}</a>' for source in sources)
+            source_label = 'Original sources' if len(sources) > 1 else 'Original source'
         related = note.get('related_reading', [])
         related_html = ''
         if related:
@@ -252,14 +261,18 @@ def research_notes():
             label = e(link['label'])
             assert value_html.count(label) == 1
             value_html = value_html.replace(label, f'<a href="{e(link["url"], quote=True)}">{label}</a>')
+        if original:
+            description_html = f'<p class="note-summary">{e(note["summary"])} {value_html}</p>{status_html}'
+        else:
+            description_html = f'''<p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
+  <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
         layout_class = ' has-figure' if figure_html else ''
-        entries.append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
+        groups[kind][1].append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
   <p class="note-meta">{metadata_html}</p>
   <h2 id="{ident}-title">{title}</h2>
   <div class="note-body">
   <div class="note-text">
-  <p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
-  <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}
+  {description_html}
   <p class="note-source">{source_label}: {source_html}.</p>
 {related_html}
   </div>
@@ -269,17 +282,23 @@ def research_notes():
 </article>''')
         collection.append({'@type': 'ListItem', 'position': position,
                            'url': ORIGIN + '/research-notes/#' + note['id'],
-                           'name': note['title'], 'description': note['summary']})
-    body = '''<div class="wrap notes-page">
+                           'name': note['title'], 'description': (note['summary'] + ' ' + note['value'] if original else note['summary'])})
+    sections = []
+    for label, (anchor, entries) in groups.items():
+        if entries:
+            sections.append(f'<section class="notes-group" aria-labelledby="{anchor}">'
+                            f'<p class="notes-heading" id="{anchor}">{e(label)}</p>'
+                            f'<div class="notes-list">{"".join(entries)}</div></section>')
+    body = f'''<div class="wrap notes-page">
   <section class="page-intro notes-intro" aria-labelledby="notes-title">
     <h1 id="notes-title">Research Notes</h1>
-    <p>These notes explain recent results in computational complexity, simplify parts of the proofs and develop quantitative refinements. They are unrefereed and were prepared with AI assistance.</p>
-    <p>My original research papers and preprints are listed under <a href="../publications/">Publications</a>.</p>
+    <p>These notes present new results, simplify proofs and sharpen bounds in combinatorics and computational complexity. They are unrefereed and were prepared with AI assistance.</p>
+    <p>My original research papers and preprints are listed under <a href="https://stuarthadfield.me/publications/">Publications</a>.</p>
   </section>
-  <section class="notes-list" aria-label="Research notes">''' + ''.join(entries) + '''</section>
+  {"".join(sections)}
 </div>'''
     return shell('research-notes', 'Research Notes | Stuart Hadfield',
-                 'Research notes by Stuart Hadfield on MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
+                 'Research notes by Stuart Hadfield on combinatorics and computational complexity, including Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
                  body, collection)
 
 

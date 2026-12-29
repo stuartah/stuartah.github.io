@@ -1,5 +1,28 @@
 [
   {
+    "id": "pouzet-pairs",
+    "title": "Pouzet's transversal problem for pairs",
+    "kind": "Original results",
+    "topic": "Combinatorics",
+    "summary": "We answer Cameron’s 2008 question about how many points suffice to meet every pair of nonzero weight in Pouzet’s problem.",
+    "value": "The sharp bound is seven for real weights and eight for complex weights.",
+    "sources": [
+      {
+        "title": "Pouzet’s paper",
+        "url": "https://www.numdam.org/item/10.1051/ita:2007054.pdf"
+      },
+      {
+        "title": "Cameron’s 2008 question",
+        "url": "https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63"
+      }
+    ],
+    "pdf_url": "../assets/research-notes/Pouzet_Pairs_Research_Note.pdf",
+    "source_zip_url": "../assets/research-notes/Pouzet_Pairs_Research_Note_Source.zip",
+    "github_url": "https://github.com/stuartah/research-notes/tree/main/pouzet-pairs",
+    "version": "1.0",
+    "date": "2026-12-28"
+  },
+  {
     "id": "direct-maxcut",
     "hexagon_url": "https://hexagonmath.org/2612.03595v1",
     "title": "On the proof of optimal hardness of approximation for MaxCut",
