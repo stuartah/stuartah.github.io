@@ -230,10 +230,6 @@ def research_notes():
         resources_html = '<div class="note-links">' + ''.join(resources) + '</div>' if resources else ''
         kind = note['kind']
         original = kind == 'Original results'
-        metadata = [note.get('topic', kind)]
-        if note.get('version'):
-            metadata.append('Version ' + note['version'])
-        metadata_html = ' · '.join(e(part) for part in metadata)
         sources = note.get('sources') or [{'author': note['source_author'], 'title': note['source_title'], 'url': note['source_url']}]
         if original:
             source_label = 'Background'
@@ -268,7 +264,6 @@ def research_notes():
   <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
         layout_class = ' has-figure' if figure_html else ''
         groups[kind][1].append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
-  <p class="note-meta">{metadata_html}</p>
   <h2 id="{ident}-title">{title}</h2>
   <div class="note-body">
   <div class="note-text">
