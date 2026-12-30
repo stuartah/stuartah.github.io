@@ -1,4 +1,11 @@
 {
+  "rolling-die": {
+    "source_note": "Rolling_Die_Research_Note.pdf",
+    "source_figure": "fig/opening.pdf",
+    "source_figure_sha256": "efac4f2e1eb794714da4815ba9b13bb63ce00a82a7a557edf52b7d19bfb7ea13",
+    "website_asset": "assets/research-notes/rolling-die.svg",
+    "note_version": "1.0"
+  },
   "direct-maxcut": {
     "source_note": "Direct_MaxCut_Research_Note.pdf",
     "source_figure": "fig/tree_traversal.pdf",

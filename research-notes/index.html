@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Notes | Stuart Hadfield</title>
-  <meta name="description" content="Research notes by Stuart Hadfield on combinatorics and computational complexity, including Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.">
+  <meta name="description" content="Research notes by Stuart Hadfield on combinatorics and computational complexity, including rolling die puzzles, Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,12 +13,12 @@
   <link rel="stylesheet" href="../assets/site.css?v=959ea4524b6b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research Notes | Stuart Hadfield">
-  <meta property="og:description" content="Research notes by Stuart Hadfield on combinatorics and computational complexity, including Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.">
+  <meta property="og:description" content="Research notes by Stuart Hadfield on combinatorics and computational complexity, including rolling die puzzles, Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.">
   <meta property="og:url" content="https://stuarthadfield.me/research-notes/">
   <meta property="og:image" content="https://stuarthadfield.me/assets/stuart-hadfield.jpg">
   <meta property="og:image:alt" content="Stuart Hadfield">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://stuarthadfield.me/research-notes/", "name": "Research Notes | Stuart Hadfield", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://stuarthadfield.me/research-notes/#pouzet-pairs", "name": "Pouzet's transversal problem for pairs", "description": "We answer Cameron’s 2008 question about how many points suffice to meet every pair of nonzero weight in Pouzet’s problem. The sharp bound is seven for real weights and eight for complex weights."}, {"@type": "ListItem", "position": 2, "url": "https://stuarthadfield.me/research-notes/#direct-maxcut", "name": "On the proof of optimal hardness of approximation for MaxCut", "description": "The Goemans–Williamson algorithm achieves a guaranteed approximation ratio of about 0.87857 in expectation. OpenAI’s direct proof shows that improving this worst-case ratio by any fixed amount is NP-hard. The argument is independent of OpenAI’s proof of the Unique Games Conjecture."}, {"@type": "ListItem", "position": 3, "url": "https://stuarthadfield.me/research-notes/#unique-games", "name": "On the latent-noise proof of the Unique Games Conjecture", "description": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof."}, {"@type": "ListItem", "position": 4, "url": "https://stuarthadfield.me/research-notes/#eth-recovery", "name": "On the spectral refutation of the Exponential Time Hypothesis", "description": "This note explains and refines the spectral argument underlying OpenAI’s refutation of the Exponential Time Hypothesis (ETH). Following Kintali, it explains how counting satisfying assignments of sparse formulas suffices to decide general 3-SAT."}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://stuarthadfield.me/research-notes/", "name": "Research Notes | Stuart Hadfield", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://stuarthadfield.me/research-notes/#rolling-die", "name": "A second route for a rolling die", "description": "Roll a die across a board, visiting each cell once with its label showing on top. Given one solution, how hard is it to decide whether there is another? We prove NP-completeness for both paths and cycles, even on square boards. One 400 × 400 board has exactly 2⁸⁰ solutions, all with the same die orientation at every cell. Even letting the die spin freely between rolls adds no new routes."}, {"@type": "ListItem", "position": 2, "url": "https://stuarthadfield.me/research-notes/#pouzet-pairs", "name": "Pouzet's transversal problem for pairs", "description": "We answer Cameron’s 2008 question about how many points suffice to meet every pair of nonzero weight in Pouzet’s problem. The sharp bound is seven for real weights and eight for complex weights."}, {"@type": "ListItem", "position": 3, "url": "https://stuarthadfield.me/research-notes/#direct-maxcut", "name": "On the proof of optimal hardness of approximation for MaxCut", "description": "The Goemans–Williamson algorithm achieves a guaranteed approximation ratio of about 0.87857 in expectation. OpenAI’s direct proof shows that improving this worst-case ratio by any fixed amount is NP-hard. The argument is independent of OpenAI’s proof of the Unique Games Conjecture."}, {"@type": "ListItem", "position": 4, "url": "https://stuarthadfield.me/research-notes/#unique-games", "name": "On the latent-noise proof of the Unique Games Conjecture", "description": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof."}, {"@type": "ListItem", "position": 5, "url": "https://stuarthadfield.me/research-notes/#eth-recovery", "name": "On the spectral refutation of the Exponential Time Hypothesis", "description": "This note explains and refines the spectral argument underlying OpenAI’s refutation of the Exponential Time Hypothesis (ETH). Following Kintali, it explains how counting satisfying assignments of sparse formulas suffices to decide general 3-SAT."}]}}</script>
   <script defer src="../assets/site.js"></script>
   <script defer src="../assets/analytics.js"></script>
 </head>
@@ -42,7 +42,36 @@
     <p>These notes present new results, simplify proofs and sharpen bounds in combinatorics and computational complexity. They are unrefereed and were prepared with AI assistance.</p>
     <p>My original research papers and preprints are listed under <a href="https://stuarthadfield.me/publications/">Publications</a>.</p>
   </section>
-  <div class="notes-list"><article class="research-note" id="pouzet-pairs" aria-labelledby="pouzet-pairs-title">
+  <div class="notes-list"><article class="research-note has-figure" id="rolling-die" aria-labelledby="rolling-die-title">
+  <p class="note-meta">Original results · Version 1.0</p>
+  <h2 id="rolling-die-title"><a href="../assets/research-notes/Rolling_Die_Research_Note.pdf">A second route for a rolling die</a></h2>
+  <div class="note-body">
+  <div class="note-text">
+  <p class="note-summary">Roll a die across a board, visiting each cell once with its label showing on top. Given one solution, how hard is it to decide whether there is another? We prove NP-completeness for both paths and cycles, even on square boards. One 400 × 400 board has exactly 2⁸⁰ solutions, all with the same die orientation at every cell. Even letting the die spin freely between rolls adds no new routes.</p>
+  <p class="note-source">Background: <a href="https://topp.openproblem.net/p68">TOPP 68</a> · <a href="https://github.com/luljaj/rolling-die-np/blob/main/paper/paper.pdf">Uljaj’s path result</a> · <a href="https://dwest.web.illinois.edu/regs/UL2010.pdf#page=20">Louisville Problem 15</a>.</p>
+
+  </div>
+<figure class="note-figure">
+    <img src="../assets/research-notes/rolling-die.svg" alt="Two paths on identical 6 × 6 boards start at the upper left and finish in row 4, column 3. Each path has three orange edges absent from the other." width="400" height="180">
+    <figcaption>Two paths on the same 6 × 6 board disprove a 2010 uniqueness conjecture. Orange marks the edges that differ. Both paths make 17 turns, with identical counts in every row and column.</figcaption>
+  </figure>
+  </div>
+  <div class="note-links"><a href="../assets/research-notes/Rolling_Die_Research_Note.pdf">PDF</a><a href="https://github.com/stuartah/research-notes/tree/main/rolling-die">GitHub</a><details class="citation">
+    <summary aria-label="Cite A second route for a rolling die">Cite</summary>
+    <div>
+      <p>S. Hadfield, <em>A second route for a rolling die</em>, Research Note, version 1.0 (<time datetime="2026-12-30">30 December 2026</time>).</p>
+      <pre><code>@misc{Hadfield2026RollingDie,
+  author = {Hadfield, Stuart},
+  title = {{A second route for a rolling die}},
+  year = {2026},
+  month = dec,
+  note = {Research note, version 1.0},
+  url = {https://stuarthadfield.me/research-notes/#rolling-die}
+}</code></pre>
+      <button class="copy-citation" type="button" aria-live="polite">Copy BibTeX</button>
+    </div>
+  </details></div>
+</article><article class="research-note" id="pouzet-pairs" aria-labelledby="pouzet-pairs-title">
   <p class="note-meta">Original results · Version 1.0</p>
   <h2 id="pouzet-pairs-title"><a href="../assets/research-notes/Pouzet_Pairs_Research_Note.pdf">Pouzet&#x27;s transversal problem for pairs</a></h2>
   <div class="note-body">

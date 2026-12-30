@@ -288,7 +288,7 @@ def research_notes():
   <div class="notes-list">{"".join(entries)}</div>
 </div>'''
     return shell('research-notes', 'Research Notes | Stuart Hadfield',
-                 'Research notes by Stuart Hadfield on combinatorics and computational complexity, including Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
+                 'Research notes by Stuart Hadfield on combinatorics and computational complexity, including rolling die puzzles, Pouzet’s transversal problem, MaxCut, the Unique Games Conjecture and the Exponential Time Hypothesis.',
                  body, collection)
 
 
