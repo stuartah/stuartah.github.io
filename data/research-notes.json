@@ -125,13 +125,7 @@
     "source_title": "The Unique Games Theorem",
     "source_author": "OpenAI",
     "source_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
-    "figure": {
-      "path": "assets/research-notes/unique-games.svg",
-      "width": 480,
-      "height": 282,
-      "alt": "An orange path runs from a changed leaf to its parent. The next node and the root retain their original outputs.",
-      "caption": "A random shift at one leaf can change a parent’s output and still leave the root label unchanged. Only a few branches are shown."
-    },
+    "figure": null,
     "pdf_url": "../assets/research-notes/UGC_Research_Note.pdf",
     "source_zip_url": "../assets/research-notes/UGC_Research_Note_Source.zip",
     "github_url": "https://github.com/stuartah/research-notes/tree/main/ugc",

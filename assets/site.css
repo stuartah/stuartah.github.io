@@ -2,7 +2,6 @@
 /* Research notes use the existing text-led layout and palette. */
 .has-figure .note-body{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}.note-text{min-width:0}.note-figure{margin:20px 0 0;max-width:400px}.note-figure img{display:block;width:100%;height:auto}.note-figure figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted)}
 .notes-license{padding:20px 0 28px;color:var(--muted);font-size:12px;line-height:1.7}
-#unique-games .note-figure img{max-width:320px;margin-inline:auto}
 #rolling-die .note-figure{width:100%;max-width:360px;margin:14px auto 0}
 #rolling-die .note-figure figcaption{margin-top:7px;text-wrap:balance}
 #rolling-die .note-links{margin-top:10px}

@@ -13,12 +13,5 @@
     "website_asset": "assets/research-notes/direct-maxcut.svg",
     "note_version": "1.1"
   },
-  "conversion": "The rolling die and MaxCut PDF figures were exported to SVG with text outlined, preserving their vector artwork.",
-  "unique-games": {
-    "source_note": "UGC_Research_Note.pdf",
-    "source_figure": "Original website schematic based on Appendix A.5, Lemma A.6.",
-    "website_asset": "assets/research-notes/unique-games.svg",
-    "website_asset_sha256": "8ee13229e3b23735946b28ff76f4b4e7be32298e3d53a5cbb0e2c8e6c97af21d",
-    "note_version": "1.1"
-  }
+  "conversion": "The rolling die and MaxCut PDF figures were exported to SVG with text outlined, preserving their vector artwork."
 }
