@@ -1,11 +1,11 @@
 [
   {
     "id": "rolling-die",
-    "title": "A second route for a rolling die",
+    "title": "Finding and counting routes for a rolling die",
     "kind": "Original results",
     "topic": "Computational complexity",
-    "summary": "Roll a die across a board, visiting each cell once with its label showing on top. Given one solution, how hard is it to decide whether there is another?",
-    "value": "We prove NP-completeness for both paths and cycles, even on square boards. One 400 × 400 board has exactly 2⁸⁰ solutions, all with the same die orientation at every cell. Even letting the die spin freely between rolls adds no new routes.",
+    "summary": "Roll a die across a board, visiting each cell once with its label showing on top. Given one route, can you find another?",
+    "value": "For both paths and cycles, finding another route is ASP-complete and checking uniqueness is coNP-complete, even on squares. We also show that 12 × 12 is the smallest square with two cycles that return the die to its starting orientation by ordinary rolls. Our example replaces six edges with six others. No smaller change is possible, even on a rectangle.",
     "sources": [
       {
         "title": "TOPP 68",
@@ -25,12 +25,12 @@
       "alt": "Two paths on identical 6 × 6 boards start at the upper left and finish in row 4, column 3. Each path has three orange edges absent from the other.",
       "width": 400,
       "height": 180,
-      "caption": "Two paths on the same 6 × 6 board disprove a 2010 uniqueness conjecture. Orange marks the edges that differ. Both paths make 17 turns, with identical counts in every row and column."
+      "caption": "The two paths have the same start and finish. Each makes 17 turns, with the same counts in every row and column. Orange marks the edges that differ."
     },
     "pdf_url": "../assets/research-notes/Rolling_Die_Research_Note.pdf",
     "source_zip_url": "../assets/research-notes/Rolling_Die_Research_Note_Source.zip",
     "github_url": "https://github.com/stuartah/research-notes/tree/main/rolling-die",
-    "version": "1.0",
+    "version": "1.5",
     "date": "2026-12-30"
   },
   {
