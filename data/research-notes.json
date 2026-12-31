@@ -5,8 +5,8 @@
     "title": "Finding and counting routes for a rolling die",
     "kind": "Original results",
     "topic": "Computational complexity",
-    "summary": "Roll a die across a board, visiting each cell once with its label showing on top. Given one route, can you find another?",
-    "value": "For both paths and cycles, finding another route is ASP-complete and checking uniqueness is coNP-complete, even on squares. We also show that 12 × 12 is the smallest square with two cycles that return the die to its starting orientation by ordinary rolls. Our example replaces six edges with six others. No smaller change is possible, even on a rectangle.",
+    "summary": "Imagine rolling a die across a board, visiting each cell once and recording the number on top. Can you reconstruct the route from the numbers alone? Given one solution, can you find another?",
+    "value": "We show that for both paths and cycles, finding another solution is ASP-complete, testing uniqueness is coNP-complete and counting solutions is #P-complete, even on square boards. We also show that 12 × 12 is the smallest square admitting two cycles that restore the die’s initial orientation by ordinary rolls. Our two cycles differ on just twelve edges, the minimum possible even on a rectangle.",
     "sources": [
       {
         "title": "TOPP 68",

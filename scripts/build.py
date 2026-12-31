@@ -210,11 +210,8 @@ def note_citation(note):
   </details>"""
 
 
-def note_links(note, *, include_source=False):
-    links = [('PDF', 'pdf_url')]
-    if include_source:
-        links.append(('Source', 'source_zip_url'))
-    links.extend([('Hexagon', 'hexagon_url'), ('GitHub', 'github_url')])
+def note_links(note):
+    links = [('PDF', 'pdf_url'), ('Hexagon', 'hexagon_url'), ('GitHub', 'github_url')]
     items = [f'<a href="{e(note[key], quote=True)}">{label}</a>'
              for label, key in links if note.get(key)]
     return '<div class="note-links">' + ''.join(items) + note_citation(note) + '</div>'
@@ -235,7 +232,7 @@ def grouped_note_html(note):
         papers.append(f'<section class="note-paper"{anchor} aria-labelledby="{ident}-paper-title">'
                       f'<h3 id="{ident}-paper-title"><a href="{e(paper["pdf_url"], quote=True)}">{title}</a>'
                       f' <span class="note-meta" style="font-weight:400">·&nbsp;<i>Version&nbsp;{e(paper["version"])}</i></span></h3>'
-                      f'{note_links(paper, include_source=True)}</section>')
+                      f'{note_links(paper)}</section>')
     return paragraphs + ''.join(papers)
 
 
@@ -281,7 +278,7 @@ def research_notes():
         if 'papers' in note:
             description_html = grouped_note_html(note)
         elif original:
-            description_html = f'<p class="note-summary">{e(note["summary"])} {value_html}</p>{status_html}'
+            description_html = f'<p class="note-summary">{e(note["summary"])}</p><p class="note-value">{value_html}</p>{status_html}'
         else:
             description_html = f'''<p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
   <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
