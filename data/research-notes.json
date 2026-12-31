@@ -120,7 +120,7 @@
     "hexagon_url": "https://hexagonmath.org/2612.05593v1",
     "title": "On the latent-noise proof of the Unique Games Conjecture",
     "kind": "Exposition and proof variants",
-    "summary": "OpenAI’s proposed proof of the Unique Games Conjecture addresses a longstanding question about the limits of approximation algorithms. This note explains how specially chosen noise can leave a label unchanged yet be detected by parity checks, and how the resulting hardness theorem implies optimal MaxCut hardness.",
+    "summary": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof.",
     "value": "Building on Elboim’s decoding argument and the noise analysis in Remark R17, we show how to detect the noise with probability arbitrarily close to one. We simplify the decoding argument by spelling out what each decoder can infer from its own message. For completeness 1 − ε and soundness δ, the construction uses O(ε⁻⁶ log²(1/δ)) bits per label without repeating the final game.",
     "source_title": "The Unique Games Theorem",
     "source_author": "OpenAI",
