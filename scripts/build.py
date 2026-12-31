@@ -278,7 +278,7 @@ def research_notes():
         if 'papers' in note:
             description_html = grouped_note_html(note)
         elif original:
-            description_html = f'<p class="note-summary">{e(note["summary"])}</p><p class="note-value">{value_html}</p>{status_html}'
+            description_html = f'<p class="note-summary">{e(note["summary"])} {value_html}</p>{status_html}'
         else:
             description_html = f'''<p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
   <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
