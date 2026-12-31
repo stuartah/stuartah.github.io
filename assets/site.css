@@ -2,7 +2,10 @@
 /* Research notes use the existing text-led layout and palette. */
 .has-figure .note-body{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}.note-text{min-width:0}.note-figure{margin:20px 0 0;max-width:400px}.note-figure img{display:block;width:100%;height:auto}.note-figure figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted)}
 .notes-license{padding:20px 0 28px;color:var(--muted);font-size:12px;line-height:1.7}
-@media(min-width:801px){#rolling-die .note-figure{margin-top:4px}}
+#rolling-die .note-figure{width:100%;max-width:360px;margin:14px auto 0}
+#rolling-die .note-figure figcaption{margin-top:7px;text-wrap:balance}
+#rolling-die .note-links{margin-top:10px}
+@media(min-width:801px){#rolling-die .note-body{grid-template-columns:minmax(0,1fr) min(38%,360px)}#rolling-die .note-figure{margin-top:4px}}
 @media(max-width:800px){.has-figure .note-body{display:block}.note-figure{margin:20px 0 0;max-width:400px}}
 .notes-page{max-width:960px}.notes-intro>p{max-width:800px}.notes-intro>p+p{margin-top:14px}.note-meta{color:var(--muted);font-size:14px;margin-bottom:8px}.notes-list{border-top:1px solid var(--rule)}.research-note{padding:28px 0 30px;border-bottom:1px solid var(--rule)}.research-note h2{font-size:23px;line-height:1.4;margin-bottom:16px;max-width:800px}.research-note h2 a{text-decoration:none}.research-note h2 a:hover{text-decoration:underline}.note-summary,.note-value{max-width:800px;font-size:16px;line-height:1.75}.note-value{margin-top:11px}.note-summary strong,.note-value strong{font-weight:600}.note-source{max-width:800px;font-size:14px;color:var(--muted);margin-top:15px}.note-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px;font-size:15px}
 @media(max-width:640px){.research-note{padding:24px 0 26px}.research-note h2{font-size:21px}.notes-page .notes-intro>p{font-size:16px}.note-source{overflow-wrap:anywhere}}

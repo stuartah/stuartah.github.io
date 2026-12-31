@@ -25,7 +25,7 @@
       "alt": "Two paths on identical 6 × 6 boards start at the upper left and finish in row 4, column 3. Each path has three orange edges absent from the other.",
       "width": 400,
       "height": 180,
-      "caption": "The two paths have the same start and finish. Each makes 17 turns, with the same counts in every row and column. Orange marks the edges that differ."
+      "caption": "Same endpoints, 17 turns and matching row and column counts. Orange marks the edges that differ."
     },
     "pdf_url": "../assets/research-notes/Rolling_Die_Research_Note.pdf",
     "source_zip_url": "../assets/research-notes/Rolling_Die_Research_Note_Source.zip",
