@@ -1,6 +1,7 @@
 [
   {
     "id": "rolling-die",
+    "hexagon_url": "https://hexagonmath.org/2612.12891v1",
     "title": "Finding and counting routes for a rolling die",
     "kind": "Original results",
     "topic": "Computational complexity",
