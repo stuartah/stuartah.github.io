@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="282" viewBox="0 0 480 282" role="img" aria-labelledby="title desc">
+  <title id="title">A change that stops below the root</title>
+  <desc id="desc">An orange square marks a changed leaf. Its parent changes, but the next node and the root keep their outputs. Only a few branches are shown.</desc>
+  <g fill="none" stroke="#a7bdcf" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M30 212 54 155 78 212 M124 212 148 155 172 212 M218 212 242 155 266 212 M312 212 336 155 360 212 M54 155 101 98 148 155 M242 155 289 98 336 155 M101 98 195 41 289 98"/>
+    <path stroke="#c75e1a" stroke-width="4" d="M218 212 242 155 278 111"/>
+    <path stroke="#c75e1a" stroke-width="3.3" d="m270 105 15 13"/>
+  </g>
+  <g stroke="#255f8c" stroke-width="2.6" fill="white">
+    <circle cx="195" cy="41" r="10"/><circle cx="101" cy="98" r="9"/><circle cx="289" cy="98" r="9"/>
+    <circle cx="54" cy="155" r="8"/><circle cx="148" cy="155" r="8"/><circle cx="336" cy="155" r="8"/>
+    <circle cx="30" cy="212" r="7"/><circle cx="78" cy="212" r="7"/><circle cx="124" cy="212" r="7"/><circle cx="172" cy="212" r="7"/>
+    <circle cx="266" cy="212" r="7"/><circle cx="312" cy="212" r="7"/><circle cx="360" cy="212" r="7"/>
+  </g>
+  <g fill="#c75e1a"><circle cx="242" cy="155" r="9"/><rect x="210" y="204" width="16" height="16" rx="1"/></g>
+  <g font-family="Arial, sans-serif" font-size="18" font-weight="600">
+    <text x="195" y="19" fill="#20557d" text-anchor="middle">Label unchanged</text>
+    <text x="313" y="104" fill="#20557d">Change stops</text>
+    <path d="M218 227v12" stroke="#c75e1a" stroke-width="2"/>
+    <text x="218" y="261" fill="#a04711" text-anchor="middle">One leaf changes</text>
+  </g>
+</svg>

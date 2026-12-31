@@ -271,6 +271,8 @@ def research_notes():
         if status := note.get('status'):
             status_html = f'\n  <p class="note-value" style="font-size:15px"><strong style="color:#365f64;text-decoration:underline;text-underline-offset:3px">{e(status["label"])}</strong> {e(status["text"])}</p>'
         value_html = e(note['value'])
+        if note.get('verification'):
+            status_html += f'\n  <p class="note-source"><strong>Verification.</strong> {e(note["verification"])}</p>'
         if link := note.get('value_link'):
             label = e(link['label'])
             assert value_html.count(label) == 1

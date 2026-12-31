@@ -120,12 +120,18 @@
     "hexagon_url": "https://hexagonmath.org/2612.05593v1",
     "title": "On the latent-noise proof of the Unique Games Conjecture",
     "kind": "Exposition and proof variants",
-    "summary": "OpenAI’s recently proposed proof of the Unique Games Conjecture (UGC) addresses a longstanding open problem about the limits of approximation algorithms. Through earlier reductions, the conjecture also implies the optimal MaxCut hardness result described above. This note explains the role of specially chosen noise in the proof.",
-    "value": "Building on Elboim’s decoding argument and the noise analysis in Remark R17, the note shows how to detect the noise with probability arbitrarily close to one. This lets the reduction avoid repeating the final game and gives an explicit bound on the number of bits per label.",
+    "summary": "OpenAI’s proposed proof of the Unique Games Conjecture addresses a longstanding question about the limits of approximation algorithms. This note explains how specially chosen noise can leave a label unchanged yet be detected by parity checks, and how the resulting hardness theorem implies optimal MaxCut hardness.",
+    "value": "Building on Elboim’s decoding argument and the noise analysis in Remark R17, we show how to detect the noise with probability arbitrarily close to one. We simplify the decoding argument by spelling out what each decoder can infer from its own message. For completeness 1 − ε and soundness δ, the construction uses O(ε⁻⁶ log²(1/δ)) bits per label without repeating the final game.",
     "source_title": "The Unique Games Theorem",
     "source_author": "OpenAI",
     "source_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
-    "figure": null,
+    "figure": {
+      "path": "assets/research-notes/unique-games.svg",
+      "width": 480,
+      "height": 282,
+      "alt": "An orange path runs from a changed leaf to its parent. The next node and the root retain their original outputs.",
+      "caption": "A random shift at one leaf can change a parent’s output and still leave the root label unchanged. Only a few branches are shown."
+    },
     "pdf_url": "../assets/research-notes/UGC_Research_Note.pdf",
     "source_zip_url": "../assets/research-notes/UGC_Research_Note_Source.zip",
     "github_url": "https://github.com/stuartah/research-notes/tree/main/ugc",
@@ -148,7 +154,8 @@
     "value_link": {
       "url": "https://github.com/acprk/openai-math-remarks/blob/main/remarks/R17-latent-gadget-threshold/README.md",
       "label": "Remark R17"
-    }
+    },
+    "verification": "This AI-assisted note has not been peer reviewed. The finite checks cover examples. The formal verification of the original reduction does not cover these variants."
   },
   {
     "id": "eth-recovery",
