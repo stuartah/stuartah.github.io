@@ -233,7 +233,8 @@ def grouped_note_html(note):
         anchor = '' if paper['id'] == note['id'] else f' id="{ident}"'
         title = prose(paper['title'].replace("'", "’"))
         papers.append(f'<section class="note-paper"{anchor} aria-labelledby="{ident}-paper-title">'
-                      f'<h3 id="{ident}-paper-title"><a href="{e(paper["pdf_url"], quote=True)}">{title}</a></h3>'
+                      f'<h3 id="{ident}-paper-title"><a href="{e(paper["pdf_url"], quote=True)}">{title}</a>'
+                      f' <span class="note-meta" style="font-weight:400">·&nbsp;<i>Version&nbsp;{e(paper["version"])}</i></span></h3>'
                       f'{note_links(paper, include_source=True)}</section>')
     return paragraphs + ''.join(papers)
 
