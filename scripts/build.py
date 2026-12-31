@@ -210,6 +210,34 @@ def note_citation(note):
   </details>"""
 
 
+def note_links(note, *, include_source=False):
+    links = [('PDF', 'pdf_url')]
+    if include_source:
+        links.append(('Source', 'source_zip_url'))
+    links.extend([('Hexagon', 'hexagon_url'), ('GitHub', 'github_url')])
+    items = [f'<a href="{e(note[key], quote=True)}">{label}</a>'
+             for label, key in links if note.get(key)]
+    return '<div class="note-links">' + ''.join(items) + note_citation(note) + '</div>'
+
+
+def grouped_note_html(note):
+    def prose(text):
+        return e(text).replace('q-', '<em>q</em>-')
+
+    paragraphs = (f'<p class="note-summary">{prose(note["summary"])}</p>'
+                  f'<p class="note-value">{prose(note["value"])}</p>')
+    papers = []
+    for paper in note['papers']:
+        ident = e(paper['id'], quote=True)
+        # The first note keeps the original group anchor.
+        anchor = '' if paper['id'] == note['id'] else f' id="{ident}"'
+        title = prose(paper['title'].replace("'", "’"))
+        papers.append(f'<section class="note-paper"{anchor} aria-labelledby="{ident}-paper-title">'
+                      f'<h3 id="{ident}-paper-title"><a href="{e(paper["pdf_url"], quote=True)}">{title}</a></h3>'
+                      f'{note_links(paper, include_source=True)}</section>')
+    return paragraphs + ''.join(papers)
+
+
 def research_notes():
     entries = []
     collection = []
@@ -219,12 +247,7 @@ def research_notes():
         destination = note.get('pdf_url') or note.get('github_url')
         if destination:
             title = f'<a href="{e(destination, quote=True)}">{title}</a>'
-        resources = []
-        for label, key in [('PDF', 'pdf_url'), ('Hexagon', 'hexagon_url'), ('GitHub', 'github_url')]:
-            if note.get(key):
-                resources.append(f'<a href="{e(note[key], quote=True)}">{label}</a>')
-        resources.append(note_citation(note))
-        resources_html = '<div class="note-links">' + ''.join(resources) + '</div>' if resources else ''
+        resources_html = note_links(note) if 'papers' not in note else ''
         kind = note['kind']
         original = kind == 'Original results'
         sources = note.get('sources') or [{'author': note['source_author'], 'title': note['source_title'], 'url': note['source_url']}]
@@ -254,14 +277,18 @@ def research_notes():
             label = e(link['label'])
             assert value_html.count(label) == 1
             value_html = value_html.replace(label, f'<a href="{e(link["url"], quote=True)}">{label}</a>')
-        if original:
+        if 'papers' in note:
+            description_html = grouped_note_html(note)
+        elif original:
             description_html = f'<p class="note-summary">{e(note["summary"])} {value_html}</p>{status_html}'
         else:
             description_html = f'''<p class="note-summary"><strong>Summary.</strong> {e(note['summary'])}</p>
   <p class="note-value"><strong>What this adds.</strong> {value_html}</p>{status_html}'''
         layout_class = ' has-figure' if figure_html else ''
         metadata = e(kind)
-        if note.get('version'):
+        if 'papers' in note:
+            metadata += ' · ' + e(note['topic'])
+        elif note.get('version'):
             metadata += ' · Version ' + e(note['version'])
         entries.append(f'''<article class="research-note{layout_class}" id="{ident}" aria-labelledby="{ident}-title">
   <p class="note-meta">{metadata}</p>
@@ -456,7 +483,8 @@ def main():
         shutil.copy2(ROOT / name, dist / name)
     for name in ['assets', 'publications', 'research-notes', 'news', 'music']:
         shutil.copytree(ROOT / name, dist / name, dirs_exist_ok=True)
-    print(f'Built five pages, {len(RESEARCH_NOTES)} research notes, and bibliography for {len(PAPERS)} works.')
+    count = sum(len(note['papers']) if 'papers' in note else 1 for note in RESEARCH_NOTES)
+    print(f'Built five pages, {count} research notes, and bibliography for {len(PAPERS)} works.')
 
 
 if __name__ == '__main__':
