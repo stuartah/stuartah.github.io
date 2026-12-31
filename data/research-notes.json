@@ -154,8 +154,7 @@
     "value_link": {
       "url": "https://github.com/acprk/openai-math-remarks/blob/main/remarks/R17-latent-gadget-threshold/README.md",
       "label": "Remark R17"
-    },
-    "verification": "This AI-assisted note has not been peer reviewed. The finite checks cover examples. The formal verification of the original reduction does not cover these variants."
+    }
   },
   {
     "id": "eth-recovery",
